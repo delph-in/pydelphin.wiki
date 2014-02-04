@@ -100,7 +100,7 @@ methods | purpose
 ------- | -------
 `get_property(propname)` |
 
-## <a name="elementarypredication/> `ElementaryPredication`
+## <a name="elementarypredication"/> `ElementaryPredication`
 
 properties | purpose
 ---------- | -------
