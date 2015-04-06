@@ -7,8 +7,8 @@ code.
 
 ## Documentation
 
-* [Getting Started] - requirements and installation
-* [API Reference] - pyDelphin code documentation
+* [[Getting Started]] - requirements and installation
+* [[API Reference]] - pyDelphin code documentation
   * [[Interfaces]] - Python bindings for external tools like ACE
   * [[Itsdb]] - querying or operating on [incr tsdb()] profiles
   * [[Mrs]] - reading, writing, converting, and interacting with \*MRS data
@@ -16,8 +16,8 @@ code.
   * [[Extra]] - Helpful extras, like [Pygments](http://pygments.org)-based
   	syntax highlighters
   * [[Tools]] - command-line tools provided by pyDelphin
-* [Tutorials] - practical examples and instructions
-* [Getting Involved] - how to report issues and contribute code
+* [[Tutorials]] - practical examples and instructions
+* [[Getting Involved]] - how to report issues and contribute code
 
 ## See Also...
 
