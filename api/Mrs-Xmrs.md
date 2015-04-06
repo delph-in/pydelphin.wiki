@@ -8,7 +8,7 @@
 
 ### Xmrs
 
-xmrs.**TdlDefinition**(_graph=None_, _hook=None_, _lnk=None_, _surface=None_, _idenfitier=None_)
+xmrs.**Xmrs**(_graph=None_, _hook=None_, _lnk=None_, _surface=None_, _idenfitier=None_)
 
 ##### Members and Properties
 
