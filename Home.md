@@ -1,28 +1,29 @@
-# pyDelphin Wiki
+# pyDelphin
 
-Welcome to the wiki documentation of
-[pyDelphin](https://github.com/goodmami/pydelphin). PyDelphin is a
-[Python3](http://python.org) package with classes and functions for
-interacting with [DELPH-IN](http://delph-in.net) representations, such
+pyDelphin is a [Python3](http://python.org) package with classes and functions
+for interacting with [DELPH-IN](http://delph-in.net) representations, such
 as Minimal Recursion Semantics (MRS), [incr tsdb()] profiles, and TDL
 code.
 
-## Getting Started
+## Documentation
 
-Requirements and installation instructions, along with simple usage
-examples, are on
-[pyDelphin's project page](https://github.com/goodmami/pydelphin).
+* [Getting Started] - requirements and installation
+* [API Reference] - pyDelphin code documentation
+  * [[Interfaces]] - Python bindings for external tools like ACE
+  * [[Itsdb]] - querying or operating on [incr tsdb()] profiles
+  * [[Mrs]] - reading, writing, converting, and interacting with \*MRS data
+  * [[Tdl]] - parsing and querying TDL code
+  * [[Extra]] - Helpful extras, like [Pygments](http://pygments.org)-based
+  	syntax highlighters
+  * [[Tools]] - command-line tools provided by pyDelphin
+* [Tutorials] - practical examples and instructions
+* [Getting Involved] - how to report issues and contribute code
 
-## Packages
+## See Also...
 
-The pyDelphin libraries are all under the
-[`delphin`](https://github.com/goodmami/pydelphin/tree/master/delphin)
-package.
-
-package | purpose
-------- | -------
-[`delphin.interfaces`](delphin.interfaces) | Python bindings for external tools like ACE
-[`delphin.itsdb`](delphin.itsdb)           | Querying or operating on [incr tsdb()] profiles
-[`delphin.mrs`](delphin.mrs)               | Reading, writing, and interacting with \*MRS data
-[`delphin.tdl`](delphin.tdl)               | Parsing and querying TDL code
-[`delphin.extra`](delphin.extra)           | Helpful extras, like [Pygments](http://pygments.org)-based syntax highlighters
+* The [README](../tree/master/README.md)
+* The [DELPH-IN Wiki](http://moin.delph-in.net/)
+* [ACE](http://sweaglesw.com/linguistics/ace/) - the Answer Constraint Engine,
+  an efficient processor for DELPH-IN HPSG grammars
+* [Demophin](https://github.com/goodmami/demophin) - a web demo powered by
+  pyDelphin and ACE
