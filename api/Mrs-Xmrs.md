@@ -10,7 +10,24 @@
 
 xmrs.**Xmrs**(_graph=None_, _hook=None_, _lnk=None_, _surface=None_, _idenfitier=None_)
 
+Instantiate a new [Xmrs](#xmrs) object for the [XmrsDiGraph](#xmrsdigraph)
+_graph_. Its [Hook](Mrs-Xmrs#Xmrs_hook) is set to _hook_, its
+[Lnk](Mrs-Xmrs#Xmrs_lnk) to _lnk_, its [surface](Mrs-Xmrs#Xmrs_surface) to
+_surface, and [identifier](Mrs-Xmrs#Xmrs_identifier) to _identifier_.
+
 ##### Members and Properties
+
+<a name="Xmrs_hook" href="Mrs-Xmrs#Xmrs_hook">#</a>
+xmrs.Xmrs.**hook**
+
+<a name="Xmrs_lnk" href="Mrs-Xmrs#Xmrs_lnk">#</a>
+xmrs.Xmrs.**lnk**
+
+<a name="Xmrs_surface" href="Mrs-Xmrs#Xmrs_surface">#</a>
+xmrs.Xmrs.**surface**
+
+<a name="Xmrs_identifier" href="Mrs-Xmrs#Xmrs_identifier">#</a>
+xmrs.Xmrs.**identifier**
 
 <a name="Xmrs_nodeids" href="Mrs-Xmrs#Xmrs_nodeids">#</a>
 xmrs.Xmrs.**nodeids**
@@ -22,6 +39,12 @@ xmrs.Xmrs.**variables**
 xmrs.Xmrs.**top**
 
 ...
+
+##### Behavior
+
+* Comparisons
+* Hashing
+* String representations
 
 ##### Methods
 
@@ -51,6 +74,13 @@ xmrs.Xmrs.**labelset_head**(_label_, _single=True_)
 
 ...
 
+
+### XmrsDiGraph
+
+xmrs.**XmrsDiGraph**(_data=None_, _name=''_, _\*\*attr_)
+
+##### Members and Properties
+##### Methods
 
 ## Functions
 
