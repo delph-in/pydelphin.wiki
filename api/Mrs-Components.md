@@ -6,38 +6,6 @@
 
 ## Classes
 
-### MrsVariable
-
-components.**MrsVariable**(_vid_, _sort_, _properties=None_)
-
-components.MrsVariable.**from_string**(_varstring_)
-
-##### Behavior
-
-* Comparisons
-* Casting to integer
-* Hashing
-* String representations
-
-##### Members and Properties
-
-<a name="MrsVariable_vid" href="Mrs-Components#MrsVariable_vid">#</a>
-components.MrsVariable.**vid**
-
-<a name="MrsVariable_sort" href="Mrs-Components#MrsVariable_sort">#</a>
-components.MrsVariable.**sort**
-
-<a name="MrsVariable_properties" href="Mrs-Components#MrsVariable_properties">#</a>
-components.MrsVariable.**properties**
-
-...
-
-##### Static Methods
-
-<a name="MrsVariable_sort_vid_split" href="Mrs-Components#MrsVariable_sort_vid_split">#</a>
-components.MrsVariable.**sort_vid_split**(_varstring_)
-
-
 ### VarGenerator
 
 components.**VarGenerator**(_starting_vid=1_)
@@ -47,15 +15,30 @@ components.**VarGenerator**(_starting_vid=1_)
 <a name="VarGenerator_vid" href="Mrs-Components#VarGenerator_vid">#</a>
 components.VarGenerator.**vid**
 
+The current available variable id integer.
+
+
+<a name="VarGenerator_store" href="Mrs-Components#VarGenerator_store">#</a>
+components.VarGenerator.**store**
+
+The dictionary of generated variables mapped to their property
+dictionaries.
+
+
 ##### Methods
 
 <a name="VarGenerator_new" href="Mrs-Components#VarGenerator_new">#</a>
 components.VarGenerator.**new**(_sort_, _properties=None_)
 
+Return a variable string with the given _sort_ and the stored
+[vid](#VarGenerator_vid). This variable string is kept in the
+variable [store](#VarGenerator_store), mapped to _properties_.
+If _properties_ is `None`, an empty dictionary is stored.
+
 
 ### Lnk
 
-components.**Lnk**(_data_, _type_)
+components.**Lnk**(_type_, _data_)
 
 components.Lnk.**charspan**(_start_, _end_)
 components.Lnk.**chartspan**(_start_, _end_)
@@ -83,91 +66,17 @@ components.Lnk.**EDGE**
 
 ##### Members and Properties
 
-<a name="Lnk_data" href="Mrs-Components#Lnk_data">#</a>
-components.Lnk.**data**
-
 <a name="Lnk_type" href="Mrs-Components#Lnk_type">#</a>
 components.Lnk.**type**
 
 
-### Hook
-
-components.**Hook**(_top=None_, _index=None_, _xarg=None_, _ltop=None_)
-
-##### Members and Properties
-
-<a name="Hook_top" href="Mrs-Components#Hook_top">#</a>
-components.Hook.**top**
-
-<a name="Hook_index" href="Mrs-Components#Hook_index">#</a>
-components.Hook.**index**
-
-<a name="Hook_xarg" href="Mrs-Components#Hook_xarg">#</a>
-components.Hook.**xarg**
-
-<a name="Hook_ltop" href="Mrs-Components#Hook_ltop">#</a>
-components.Hook.**ltop**
-
-##### Behavior
-
-* Comparisons
-* String Representations
-
-
-### Argument
-
-components.**Argument**(_nodeid_, _argname_, _value_)
-
-components.Argument.**mrs_argument**(_argname_, _value_)
-
-##### Class Attributes
-
-<a name="Argument_INTRINSIC_ARG" href="Mrs-Components#Argument_INTRINSIC_ARG">#</a>
-components.Argument.**INTRINSIC_ARG**
-
-<a name="Argument_VARIABLE_ARG" href="Mrs-Components#Argument_VARIABLE_ARG">#</a>
-components.Argument.**VARIABLE_ARG**
-
-<a name="Argument_HANDLE_ARG" href="Mrs-Components#Argument_HANDLE_ARG">#</a>
-components.Argument.**HANDLE_ARG**
-
-<a name="Argument_LABEL_ARG" href="Mrs-Components#Argument_LABEL_ARG">#</a>
-components.Argument.**LABEL_ARG**
-
-<a name="Argument_HCONS_ARG" href="Mrs-Components#Argument_HCONS_ARG">#</a>
-components.Argument.**HCONS_ARG**
-
-<a name="Argument_CONSTANT_ARG" href="Mrs-Components#Argument_CONSTANT_ARG">#</a>
-components.Argument.**CONSTANT_ARG**
-
-##### Behavior
-
-* Comparisons
-* String Representations
-
-##### Members and Properties
-
-<a name="Argument_nodeid" href="Mrs-Components#Argument_nodeid">#</a>
-components.Argument.**nodeid**
-
-<a name="Argument_argname" href="Mrs-Components#Argument_argname">#</a>
-components.Argument.**argname**
-
-<a name="Argument_value" href="Mrs-Components#Argument_value">#</a>
-components.Argument.**value**
-
-<a name="Argument_type" href="Mrs-Components#Argument_type">#</a>
-components.Argument.**type**
-
-##### Methods
-
-<a name="Argument_infer_argument_type" href="Mrs-Components#Argument_infer_argument_type">#</a>
-components.Argument.**infer_argument_type**(_xmrs=None_)
+<a name="Lnk_data" href="Mrs-Components#Lnk_data">#</a>
+components.Lnk.**data**
 
 
 ### Link
 
-components.**Link**(_start_, _end_, _argname=None_, _post=None_)
+components.**Link**(_start_, _end_, _argname_, _post_)
 
 ##### Behavior
 
@@ -224,7 +133,7 @@ components.HandleConstraint.**lo**
 
 ### IndividualConstraint
 
-components.**IndividualConstraint**(_target_, _relation_, _clause_)
+components.**IndividualConstraint**(_left_, _relation_, _right_)
 
 ##### Behavior
 
@@ -232,23 +141,26 @@ components.**IndividualConstraint**(_target_, _relation_, _clause_)
 
 ##### Members and Properties
 
-<a name="IndividualConstraint_target" href="Mrs-Components#IndividualConstraint_target">#</a>
-components.IndividualConstraint.**target**
+<a name="IndividualConstraint_left" href="Mrs-Components#IndividualConstraint_left">#</a>
+components.IndividualConstraint.**left**
 
 <a name="IndividualConstraint_relation" href="Mrs-Components#IndividualConstraint_relation">#</a>
 components.IndividualConstraint.**relation**
 
-<a name="IndividualConstraint_clause" href="Mrs-Components#IndividualConstraint_clause">#</a>
-components.IndividualConstraint.**clause**
+<a name="IndividualConstraint_right" href="Mrs-Components#IndividualConstraint_right">#</a>
+components.IndividualConstraint.**right**
 
 
 ### Pred
 
-components.**Pred**(_predtype_, _lemma=None_, _pos=None_, _sense=None_)
+components.**Pred**(_type_, _lemma_, _pos_, _sense_, _string_)
 
 components.Pred.**stringpred**(_predstr_)
+
 components.Pred.**grammarpred**(_predstr_)
+
 components.Pred.**string_or_grammar_pred**(_predstr_)
+
 components.Pred.**realpred**(_lemma_, _pos_, _sense=None_)
 
 ##### Class Attributes
@@ -288,17 +200,6 @@ components.Pred.**sense**
 <a name="Pred_string" href="Mrs-Components#Pred_string">#</a>
 components.Pred.**string**
 
-##### Static Methods
-
-<a name="Pred_split_pred_string" href="Mrs-Components#Pred_split_pred_string">#</a>
-components.Pred.**split_pred_string**(_predstr_)
-
-<a name="Pred_is_valid_pred_string" href="Mrs-Components#Pred_is_valid_pred_string">#</a>
-components.Pred.**is_valid_pred_string**(_predstr_)
-
-<a name="Pred_normalize_pred_string" href="Mrs-Components#Pred_normalize_pred_string">#</a>
-components.Pred.**normalize_pred_string**(_predstr_)
-
 ##### Methods
 
 <a name="Pred_short_form" href="Mrs-Components#Pred_short_form">#</a>
@@ -310,7 +211,8 @@ components.Pred.**is_quantifier**()
 
 ### Node
 
-components.**Node**(_nodeid_, _pred_, _sortinfo=None_, _lnk=None_, _surface=None_, _base=None_, _carg=None_)
+components.**Node**(_nodeid_, _pred_, _sortinfo=None_,
+                    _lnk=None_, _surface=None_, _base=None_, _carg=None_)
 
 ##### Behavior
 
@@ -331,9 +233,6 @@ components.Node.**cvarsort**
 <a name="Node_sortinfo" href="Mrs-Components#Node_sortinfo">#</a>
 components.Node.**sortinfo**
 
-<a name="Node_properties" href="Mrs-Components#Node_properties">#</a>
-components.Node.**properties**
-
 <a name="Node_lnk" href="Mrs-Components#Node_lnk">#</a>
 components.Node.**lnk**
 
@@ -348,18 +247,14 @@ components.Node.**carg**
 
 ##### Methods
 
-<a name="Node_get_property" href="Mrs-Components#Node_get_property">#</a>
-components.Node.**get_property**()
-
 <a name="Node_is_quantifier" href="Mrs-Components#Node_is_quantifier">#</a>
 components.Node.**is_quantifier**()
 
 
 ### ElementaryPredication
 
-components.**ElementaryPredication**(_pred_, _label_, _nodeid=None_, _args=None_, _lnk=None_, _surface=None_, _base=None_)
-
-components.ElementaryPredication.**from_node**(_label_, _node_, _args=None_)
+components.**ElementaryPredication**(_nodeid_, _pred_, _label_, _args=None_,
+                                     _lnk=None_, _surface=None_, _base=None_)
 
 ##### Behavior
 
@@ -371,20 +266,11 @@ components.ElementaryPredication.**from_node**(_label_, _node_, _args=None_)
 <a name="ElementaryPredication_nodeid" href="Mrs-Components#ElementaryPredication_nodeid">#</a>
 components.ElementaryPredication.**nodeid**
 
-<a name="ElementaryPredication_label" href="Mrs-Components#ElementaryPredication_label">#</a>
-components.ElementaryPredication.**label**
-
-<a name="ElementaryPredication_intrinsic_variable" href="Mrs-Components#ElementaryPredication_intrinsic_variable">#</a>
-components.ElementaryPredication.**intrinsic_variable**
-
-<a name="ElementaryPredication_sortinfo" href="Mrs-Components#ElementaryPredication_sortinfo">#</a>
-components.ElementaryPredication.**sortinfo**
-
-<a name="ElementaryPredication_properties" href="Mrs-Components#ElementaryPredication_properties">#</a>
-components.ElementaryPredication.**properties**
-
 <a name="ElementaryPredication_pred" href="Mrs-Components#ElementaryPredication_pred">#</a>
 components.ElementaryPredication.**pred**
+
+<a name="ElementaryPredication_label" href="Mrs-Components#ElementaryPredication_label">#</a>
+components.ElementaryPredication.**label**
 
 <a name="ElementaryPredication_args" href="Mrs-Components#ElementaryPredication_args">#</a>
 components.ElementaryPredication.**args**
@@ -398,19 +284,56 @@ components.ElementaryPredication.**surface**
 <a name="ElementaryPredication_base" href="Mrs-Components#ElementaryPredication_base">#</a>
 components.ElementaryPredication.**base**
 
+<a name="ElementaryPredication_intrinsic_variable" href="Mrs-Components#ElementaryPredication_intrinsic_variable">#</a>
+components.ElementaryPredication.**intrinsic_variable**
+
+<a name="ElementaryPredication_properties" href="Mrs-Components#ElementaryPredication_properties">#</a>
+components.ElementaryPredication.**properties**
+
 <a name="ElementaryPredication_carg" href="Mrs-Components#ElementaryPredication_carg">#</a>
 components.ElementaryPredication.**carg**
 
 ##### Methods
 
-<a name="ElementaryPredication_get_arg" href="Mrs-Components#ElementaryPredication_get_arg">#</a>
-components.ElementaryPredication.**get_arg**(_rargname_)
-
-<a name="ElementaryPredication_arg_value" href="Mrs-Components#ElementaryPredication_arg_value">#</a>
-components.ElementaryPredication.**arg_value**(_rargname_)
-
 <a name="ElementaryPredication_add_argument" href="Mrs-Components#ElementaryPredication_add_argument">#</a>
-components.ElementaryPredication.**add_argument**(_rargname_)
+components.ElementaryPredication.**add_argument**(_rargname_, _value_)
 
 <a name="ElementaryPredication_is_quantifier" href="Mrs-Components#ElementaryPredication_is_quantifier">#</a>
-components.ElementaryPredication.**is_quantifier**(_rargname_)
+components.ElementaryPredication.**is_quantifier**()
+
+
+## Functions
+
+<a name="sort_vid_split" href="Mrs-Components#sort_vid_split">#</a>
+components.**sort_vid_split**(_varstring_)
+
+<a name="var_sort" href="Mrs-Components#var_sort">#</a>
+components.**var_sort**(_varstring_)
+
+<a name="var_id" href="Mrs-Components#var_id">#</a>
+components.**var_id**(_varstring_)
+
+<a name="links" href="Mrs-Components#links">#</a>
+components.**links**(_xmrs_)
+
+<a name="hcons" href="Mrs-Components#hcons">#</a>
+components.**hcons**(_xmrs_)
+
+<a name="icons" href="Mrs-Components#icons">#</a>
+components.**icons**(_xmrs_)
+
+<a name="nodes" href="Mrs-Components#nodes">#</a>
+components.**nodes**(_xmrs_)
+
+<a name="eps" href="Mrs-Components#eps">#</a>
+components.**elementarypredications**(_xmrs_)
+
+
+<a name="split_pred_string" href="Mrs-Components#split_pred_string">#</a>
+components.**split_pred_string**(_predstr_)
+
+<a name="is_valid_pred_string" href="Mrs-Components#is_valid_pred_string">#</a>
+components.**is_valid_pred_string**(_predstr_)
+
+<a name="normalize_pred_string" href="Mrs-Components#normalize_pred_string">#</a>
+components.**normalize_pred_string**(_predstr_)
