@@ -122,6 +122,22 @@ A discourse-utterance identifier. (rarely used)
 
 ##### Methods
 
+<a name="Xmrs_add_eps" href="Mrs-Xmrs#Xmrs_add_eps">#</a>
+xmrs.Xmrs.**add_eps**(_eps_)
+
+Incorporate predications from the iterable _eps_ into the Xmrs.
+
+<a name="Xmrs_add_hcons" href="Mrs-Xmrs#Xmrs_add_hcons">#</a>
+xmrs.Xmrs.**add_hcons**(_hcons_)
+
+Incorporate handle constraints from the iterable _hcons_ into the Xmrs.
+
+<a name="Xmrs_add_icons" href="Mrs-Xmrs#Xmrs_add_icons">#</a>
+xmrs.Xmrs.**add_icons**(_icons_)
+
+Incorporate individual constraints from the iterable _icons_ into the
+Xmrs.
+
 <a name="Xmrs_ep" href="Mrs-Xmrs#Xmrs_ep">#</a>
 xmrs.Xmrs.**ep**(_nodeid_)
 
