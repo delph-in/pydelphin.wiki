@@ -45,13 +45,13 @@ Return the stdout stream of the ACE process.
 > cause the process to hang while waiting for the next string. The
 > subclasses of AceProcess override `receive()` so and only read lines
 > until they recognize the end of an ACE response, and then return a
-> [response dictionary](#responseobjects).
+> [response dictionary](#response-objects).
 
 <a name="ace_AceProcess_interact" href="Interfaces#ace_AceProcess_interact">#</a>
 ace.AceProcess.**interact**(_datum_)
 
 Send _datum_ to the stdin of the ACE process, receive the [response
-dictionary](#responseobjects), set the `INPUT` key to _datum_, and
+dictionary](#response-objects), set the `INPUT` key to _datum_, and
 return the response. Note that the `INPUT` key is not set if you use
 [send()](#ace_AceProcess_send) and [receive()](#ace_AceProcess_receive)
 separately.
@@ -78,7 +78,7 @@ See [ace.AceProcess.send()](#ace_AceProcess_send).
 ace.AceParser.**receive**()
 
 Read and interpret the ACE parsing output, put the results and other
-information in a [response dictionary](#responseobjects), then return
+information in a [response dictionary](#response-objects), then return
 the dictionary.
 
 <a name="ace_AceParser_interact" href="Interfaces#ace_AceParser_interact">#</a>
@@ -94,7 +94,7 @@ See [ace.AceProcess.close()](#ace_AceProcess_close).
 
 ### AceGenerator
 
-<a name="ace_AceParser" href="Interfaces#ace_AceParser">#</a>
+<a name="ace_AceGenerator" href="Interfaces#ace_AceGenerator">#</a>
 ace.**AceGenerator**(_grm_, _cmdargs=None_, _executable=None_, _env=None_, _\*\*kwargs_)
 
 Open an ACE process for generation. The `-e` option is implied and
@@ -110,7 +110,7 @@ See [ace.AceProcess.send()](#ace_AceProcess_send).
 ace.AceGenerator.**receive**()
 
 Read and interpret the ACE generation output, put the results and other
-information in a [response dictionary](#responseobjects), then return
+information in a [response dictionary](#response-objects), then return
 the dictionary.
 
 <a name="ace_AceGenerator_interact" href="Interfaces#ace_AceGenerator_interact">#</a>
@@ -138,7 +138,7 @@ redirected to the _log_ stream.
 ace.**parse**(_dat_file_, _datum_, _\*\*kwargs_)
 
 Parse a single _datum_ (e.g. a sentence) with the compiled grammar at
-_dat_file_ and return a [response dictionary](#responseobjects).
+_dat_file_ and return a [response dictionary](#response-objects).
 Additional keyword arguments are those allowed by
 [ace.AceParser](#ace_AceParser). For example:
 
@@ -160,7 +160,7 @@ This is similar to:
 ace.**parse_from_iterable**(_dat_file_, _data_, _\*\*kwargs_)
 
 Parse an iterable of _data_ (e.g. sentences) with the compiled grammar
-at _dat_file_ and yield a [response dictionary](#responseobjects) for
+at _dat_file_ and yield a [response dictionary](#response-objects) for
 each. Additional keyword arguments are those allowed by
 [ace.AceParser](#ace_AceParser). For example:
 
@@ -183,7 +183,7 @@ ace.**generate**(_dat_file_, _datum_, _\*\*kwargs_)
 
 Generate from a single _datum_ (a SimpleMrs serialization) with the
 compiled grammar at _dat_file_ and return a [response
-dictionary](#responseobjects). Additional keyword arguments are those
+dictionary](#response-objects). Additional keyword arguments are those
 allowed by [ace.AceGenerator](#ace_AceGenerator). For example:
 
 ```python
@@ -205,7 +205,7 @@ ace.**generate_from_iterable**(_dat_file_, _data_, _\*\*kwargs_)
 
 Generate from an iterable of _data_ (SimpleMrs serializations) with the
 compiled grammar at _dat_file_ and yield a [response
-dictionary](#responseobjects) for each. Additional keyword arguments are
+dictionary](#response-objects) for each. Additional keyword arguments are
 those allowed by [ace.AceGenerator](#ace_AceGenerator). For example:
 
 ```python

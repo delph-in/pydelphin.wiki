@@ -7,7 +7,7 @@ code.
 
 ## Documentation
 
-* [[Getting Started]] - requirements and installation
+* [Getting Started][] - requirements and installation
 * [[API Reference]] - pyDelphin code documentation
   * [[Interfaces]] - Python bindings for external tools like ACE
   * [[Itsdb]] - querying or operating on [incr tsdb()] profiles
@@ -17,7 +17,10 @@ code.
   	syntax highlighters
   * [[Tools]] - command-line tools provided by pyDelphin
 * [[Tutorials]] - practical examples and instructions
-* [[Getting Involved]] - how to report issues and contribute code
+  * [[Ace Tutorial]] - Interacting with the ACE processor from Python
+  * [[Itsdb Tutorial]] - Getting started working with [incr tsdb()] profiles
+  * [[Command-line Tutorial]] - Perform basic operations from the command line
+* [Getting Involved][] - how to report issues and contribute code
 
 ## See Also...
 
@@ -27,3 +30,6 @@ code.
   an efficient processor for DELPH-IN HPSG grammars
 * [Demophin](https://github.com/goodmami/demophin) - a web demo powered by
   pyDelphin and ACE
+
+[Getting Started]: ../tree/master/README.md#installation-and-requirements
+[Getting Involved]: ../tree/master/CONTRIBUTING.md

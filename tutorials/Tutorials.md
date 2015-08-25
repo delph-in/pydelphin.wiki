@@ -1,9 +1,6 @@
 
  > [[Home]] ▸ **Tutorials**
 
-* [[Itsdb Tutorial]] - Reading, writing, and using [incr tsdb()] profiles
-* [[Mrs Tutorial]]
-  - [Serialization](mrs-Tutorial#serialization) - Reading and writing
-    (and converting) \*MRS representations
-* [[Ace Tutorial]] - Using pyDelphin's ACE wrapper for parsing and
-  generating
+* [[Ace Tutorial]] - Interacting with the ACE processor from Python
+* [[Itsdb Tutorial]] - Getting started working with [incr tsdb()] profiles
+* [[Command-line Tutorial]] - Perform basic operations from the command line

@@ -57,7 +57,7 @@ the second is the string to parse:
 ```
 
 Notice that the response is a Python dictionary. These objects are
-described in the [ACE API documentation](Interfaces#responseobjects).
+described in the [ACE API documentation](Interfaces#response-objects).
 
 A sequence of sentences can be parsed, yielding a sequence of results,
 using [ace.parse_from_iterable()][]:
@@ -123,7 +123,7 @@ You can generate from a single semantic representation with
 ```
 
 Again, the response is a Python dictionary, described in the [ACE API
-documentation](Interfaces#responseobjects).
+documentation](Interfaces#response-objects).
 
 You can also generate from a list of MRSs with
 [ace.generate_from_iterable()][]:
