@@ -1,5 +1,3 @@
-# pyDelphin
-
 pyDelphin is a [Python3](http://python.org) package with classes and functions
 for interacting with [DELPH-IN](http://delph-in.net) representations, such
 as Minimal Recursion Semantics (MRS), [incr tsdb()] profiles, and TDL
@@ -9,13 +7,13 @@ code.
 
 * [Getting Started][] - requirements and installation
 * [[API Reference]] - pyDelphin code documentation
-  * [[Interfaces]] - Python bindings for external tools like ACE
-  * [[Itsdb]] - querying or operating on [incr tsdb()] profiles
-  * [[Mrs]] - reading, writing, converting, and interacting with \*MRS data
-  * [[Tdl]] - parsing and querying TDL code
-  * [[Extra]] - Helpful extras, like [Pygments](http://pygments.org)-based
-  	syntax highlighters
-  * [[Tools]] - command-line tools provided by pyDelphin
+  * [[delphin.interfaces]] - Python bindings for external tools like ACE
+  * [[delphin.itsdb]] - querying or operating on [incr tsdb()] profiles
+  * [[delphin.derivation]] - working with UDF derivation trees
+  * [[delphin.mrs]] - reading, writing, converting, and interacting with \*MRS data
+  * [[delphin.tdl]] - parsing and querying TDL code
+  * [[delphin.extra]] - Helpful extras, like [Pygments](http://pygments.org)-based
+    syntax highlighters
 * [[Tutorials]] - practical examples and instructions
   * [[Ace Tutorial]] - Interacting with the ACE processor from Python
   * [[Itsdb Tutorial]] - Getting started working with [incr tsdb()] profiles
@@ -33,3 +31,5 @@ code.
 
 [Getting Started]: ../tree/master/README.md#installation-and-requirements
 [Getting Involved]: ../tree/master/CONTRIBUTING.md
+
+
