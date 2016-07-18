@@ -1,4 +1,4 @@
-> [[Home]] ▸ [[API Reference]] ▸ [delphin](delphin) ▸ [interfaces](delphin.interfaces#1) ▸ **rest**
+> [[Home]] ▸ [[API Reference]] ▸ [delphin](delphin#1) ▸ [interfaces](delphin.interfaces#1) ▸ **rest**
   
 Client access to the RESTful API for DELPH-IN data.  
 
@@ -64,83 +64,11 @@ Requires: requests (https://pypi.python.org/pypi/requests)
 
 
 
-## Classes and Functions
+# Classes and Functions
 
-#### ParseResponse
+## DelphinRestClient
 
-<a name="ParseResponse-init" href="#ParseResponse-init">`#`</a>
-delphin.interfaces.rest.**ParseResponse**(_?_)
-  
-A wrapper around the response dictionary for more convenient
-access to results.  
-
-
-
-
-**Methods**
-
-* <a name="ParseResponse-results" href="#ParseResponse-results">`#`</a>
-  ParseResponse.**results**()
-    
-  Return ParseResult objects for each result.  
-  
-  
-* <a name="ParseResponse-result" href="#ParseResponse-result">`#`</a>
-  ParseResponse.**result**(_i_)
-    
-  Return a ParseResult object for the *i*th result.  
-  
-  
-
---
-#### ParseResult
-
-<a name="ParseResult-init" href="#ParseResult-init">`#`</a>
-delphin.interfaces.rest.**ParseResult**(_?_)
-  
-A wrapper around a result dictionary to automate deserialization
-for supported formats. A ParseResult is still a dictionary, so the
-raw data can be obtained using dict access.  
-
-
-
-
-**Methods**
-
-* <a name="ParseResult-derivation" href="#ParseResult-derivation">`#`</a>
-  ParseResult.**derivation**()
-    
-  Deserialize and return a Derivation object for UDF- or
-  JSON-formatted derivation data; otherwise return the original
-  string.  
-  
-  
-* <a name="ParseResult-mrs" href="#ParseResult-mrs">`#`</a>
-  ParseResult.**mrs**()
-    
-  Deserialize and return an Mrs object for simplemrs or
-  JSON-formatted MRS data; otherwise return the original string.  
-  
-  
-* <a name="ParseResult-eds" href="#ParseResult-eds">`#`</a>
-  ParseResult.**eds**()
-    
-  Deserialize and return an Eds object for native- or
-  JSON-formatted EDS data; otherwise return the original string.  
-  
-  
-* <a name="ParseResult-dmrs" href="#ParseResult-dmrs">`#`</a>
-  ParseResult.**dmrs**()
-    
-  Deserialize and return a Dmrs object for JSON-formatted DMRS
-  data; otherwise return the original string.  
-  
-  
-
---
-#### DelphinRestClient
-
-<a name="DelphinRestClient-init" href="#DelphinRestClient-init">`#`</a>
+<a name="DelphinRestClient-init" href="delphin.interfaces.rest#DelphinRestClient-init">#</a>
 delphin.interfaces.rest.**DelphinRestClient**(_server='http://erg.delph-in.net/rest/0.9/'_)
   
 A class for managing requests to a DELPH-IN web API server.  
@@ -150,31 +78,36 @@ A class for managing requests to a DELPH-IN web API server.
 
 **Methods**
 
-* <a name="DelphinRestClient-parse" href="#DelphinRestClient-parse">`#`</a>
-  DelphinRestClient.**parse**(_sentence, params=None, headers=None_)
-    
-  Request a parse of *sentence* and return the response.  
+<a name="DelphinRestClient-parse" href="delphin.interfaces.rest#DelphinRestClient-parse">#</a>
+DelphinRestClient.**parse**(_sentence, params=None, headers=None_)
   
-  **Args**
-  
-  * `sentence` (str) - sentence to be parsed  
-  * `params` (dict) - a dictionary of request parameters  
-  * `headers` (dict) - a dictionary of additional request headers  
-  
-  **Returns**
-  
-  A ParseResponse containing the results, if the request was
-  successful.  
-  
-  **Raises**
-  
-  A requests.HTTPError is raised if the status code was not
-  200.  
-  
-  
+Request a parse of *sentence* and return the response.  
+
+
+**Args**
+
+* `sentence` (str) - sentence to be parsed  
+* `params` (dict) - a dictionary of request parameters  
+* `headers` (dict) - a dictionary of additional request headers  
+
+**Returns**
+
+A ParseResponse containing the results, if the request was
+successful.  
+
+
+**Raises**
+
+A requests.HTTPError is raised if the status code was not
+200.  
+
+
+
 
 --
-<a name="parse" href="#parse">`#`</a>
+
+
+<a name="parse" href="delphin.interfaces.rest#parse">#</a>
 delphin.interfaces.rest.**parse**(_input, server='http://erg.delph-in.net/rest/0.9/', params=None, headers=None_)
   
 Request a parse of *input* on *server* and return the response.  
@@ -200,7 +133,7 @@ A requests.HTTPError is raised if the status code was not 200.
 
 
 
-<a name="parse_from_iterable" href="#parse_from_iterable">`#`</a>
+<a name="parse_from_iterable" href="delphin.interfaces.rest#parse_from_iterable">#</a>
 delphin.interfaces.rest.**parse_from_iterable**(_inputs, server='http://erg.delph-in.net/rest/0.9/', params=None, headers=None_)
   
 Request parses for all *inputs*.  
@@ -226,4 +159,51 @@ a status code that is not 200.
 
 
 
+
+[AceGenerator]: ../delphin.interfaces.ace#acegenerator
+[AceParser]: ../delphin.interfaces.ace#aceparser
+[AceProcess]: ../delphin.interfaces.ace#aceprocess
+[DelphinRestClient]: ../delphin.interfaces.rest#delphinrestclient
+[Derivation]: ../delphin.derivation#derivation
+[Dmrs]: ../delphin.mrs.xmrs#dmrs
+[Eds]: ../delphin.mrs.eds#eds
+[ElementaryPredication]: ../delphin.mrs.components#elementarypredication
+[Field]: ../delphin.itsdb#field
+[HandleConstraint]: ../delphin.mrs.components#handleconstraint
+[IndividualConstraint]: ../delphin.mrs.components#individualconstraint
+[ItsdbError]: ../delphin.exceptions#itsdberror
+[ItsdbProfile]: ../delphin.itsdb#itsdbprofile
+[ItsdbSkeleton]: ../delphin.itsdb#itsdbskeleton
+[Link]: ../delphin.mrs.components#link
+[Lnk]: ../delphin.mrs.components#lnk
+[Mrs]: ../delphin.mrs.xmrs#mrs
+[Node]: ../delphin.mrs.components#node
+[ParseResponse]: ../delphin.interfaces.base#parseresponse
+[ParseResult]: ../delphin.interfaces.base#parseresult
+[Pred]: ../delphin.mrs.components#pred
+[PyDelphinException]: ../delphin.exceptions#pydelphinexception
+[PyDelphinWarning]: ../delphin.exceptions#pydelphinwarning
+[SimpleMrsLexer]: ../delphin.extra.highlight#simplemrslexer
+[TdlConsList]: ../delphin.tdl#tdlconslist
+[TdlDefinition]: ../delphin.tdl#tdldefinition
+[TdlDiffList]: ../delphin.tdl#tdldifflist
+[TdlError]: ../delphin.exceptions#tdlerror
+[TdlInflRule]: ../delphin.tdl#tdlinflrule
+[TdlLexer]: ../delphin.extra.highlight#tdllexer
+[TdlParsingError]: ../delphin.exceptions#tdlparsingerror
+[TdlType]: ../delphin.tdl#tdltype
+[TypedFeatureStructure]: ../delphin.tfs#typedfeaturestructure
+[UdfNode]: ../delphin.derivation#udfnode
+[UdfTerminal]: ../delphin.derivation#udfterminal
+[UdfToken]: ../delphin.derivation#udftoken
+[Xmrs]: ../delphin.mrs.xmrs#xmrs
+[XmrsDeserializationError]: ../delphin.exceptions#xmrsdeserializationerror
+[XmrsError]: ../delphin.exceptions#xmrserror
+[XmrsPathError]: ../delphin.mrs.path#xmrspatherror
+[XmrsPathNode]: ../delphin.mrs.path#xmrspathnode
+[XmrsSerializationError]: ../delphin.exceptions#xmrsserializationerror
+[XmrsStructureError]: ../delphin.exceptions#xmrsstructureerror
+[XmrsWarning]: ../delphin.exceptions#xmrswarning
+[YyToken]: ../delphin.tokens#yytoken
+[YyTokenLattice]: ../delphin.tokens#yytokenlattice
 

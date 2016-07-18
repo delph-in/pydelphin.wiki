@@ -1,7 +1,7 @@
 > [[Home]] ▸ **API Reference**
 
 This is the API documentation for pyDelphin
-[v0.5.0-rc2](https://github.com/delph-in/pydelphin/releases/tag/v0.5.0-rc2).
+[v0.5.1](https://github.com/delph-in/pydelphin/releases/tag/v0.5.1).
 
 # Index
 
@@ -12,7 +12,7 @@ This is the API documentation for pyDelphin
 
 ## Modules
 
-* [delphin](delphin#1)
+* [delphin](delphin)
 * [delphin.derivation](delphin.derivation)
 * [delphin.exceptions](delphin.exceptions)
 * [delphin.extra](delphin.extra)
@@ -20,9 +20,10 @@ This is the API documentation for pyDelphin
 * [delphin.extra.latex](delphin.extra.latex)
 * [delphin.interfaces](delphin.interfaces)
 * [delphin.interfaces.ace](delphin.interfaces.ace)
+* [delphin.interfaces.base](delphin.interfaces.base)
 * [delphin.interfaces.rest](delphin.interfaces.rest)
 * [delphin.itsdb](delphin.itsdb)
-* [delphin.mrs](delphin.mrs#1)
+* [delphin.mrs](delphin.mrs)
 * [delphin.mrs.compare](delphin.mrs.compare)
 * [delphin.mrs.components](delphin.mrs.components)
 * [delphin.mrs.config](delphin.mrs.config)
@@ -36,6 +37,7 @@ This is the API documentation for pyDelphin
 * [delphin.mrs.xmrs](delphin.mrs.xmrs)
 * [delphin.tdl](delphin.tdl)
 * [delphin.tfs](delphin.tfs)
+* [delphin.tokens](delphin.tokens)
 
 ## Classes
 
@@ -48,9 +50,9 @@ This is the API documentation for pyDelphin
 * [delphin.interfaces.ace.AceGenerator](delphin.interfaces.ace#AceGenerator)
 * [delphin.interfaces.ace.AceParser](delphin.interfaces.ace#AceParser)
 * [delphin.interfaces.ace.AceProcess](delphin.interfaces.ace#AceProcess)
+* [delphin.interfaces.base.ParseResponse](delphin.interfaces.base#ParseResponse)
+* [delphin.interfaces.base.ParseResult](delphin.interfaces.base#ParseResult)
 * [delphin.interfaces.rest.DelphinRestClient](delphin.interfaces.rest#DelphinRestClient)
-* [delphin.interfaces.rest.ParseResponse](delphin.interfaces.rest#ParseResponse)
-* [delphin.interfaces.rest.ParseResult](delphin.interfaces.rest#ParseResult)
 * [delphin.itsdb.Field](delphin.itsdb#Field)
 * [delphin.itsdb.ItsdbProfile](delphin.itsdb#ItsdbProfile)
 * [delphin.itsdb.ItsdbSkeleton](delphin.itsdb#ItsdbSkeleton)
@@ -72,6 +74,8 @@ This is the API documentation for pyDelphin
 * [delphin.tdl.TdlInflRule](delphin.tdl#TdlInflRule)
 * [delphin.tdl.TdlType](delphin.tdl#TdlType)
 * [delphin.tfs.TypedFeatureStructure](delphin.tfs#TypedFeatureStructure)
+* [delphin.tokens.YyToken](delphin.tokens#YyToken)
+* [delphin.tokens.YyTokenLattice](delphin.tokens#YyTokenLattice)
 
 ## Functions
 

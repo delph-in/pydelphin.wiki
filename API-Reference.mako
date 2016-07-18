@@ -12,11 +12,15 @@ excludes = [
     'delphin.util',
     'delphin.mrs.util',
     'delphin.mrs.semi',
+    'delphin.mrs.config',
 ]
 index = Api.build_index(delphin, exclude=excludes)
+doc.data['links'] = []
 
 modules, classes, exceptions, functions = [], [], [], []
 for fullname, data in sorted(index.items()):
+    qn, mod = data['qualname'], data['module']
+    doc.register_anchor(name=qn, page=mod)
     data['__done__'] = False  # this means we haven't rendered it yet
     if 'docstring' in data:
         data['doc'] = GoogleDocstring(data['docstring'])
@@ -28,6 +32,7 @@ for fullname, data in sorted(index.items()):
             exceptions.append((fullname, data))
         else:
             classes.append((fullname, data))
+        doc.data['links'].append((qn, doc.anchor(name=qn, page=mod)))
     elif datatype == 'function':
         functions.append((fullname, data))
 
