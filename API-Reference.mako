@@ -6,6 +6,7 @@ from delphin.__about__ import __version__ as ver
 
 excludes = [
     'delphin.__about__',
+    'delphin.main',
     'delphin._exceptions',
     'delphin.codecs',
     'delphin.lib',
@@ -13,6 +14,7 @@ excludes = [
     'delphin.mrs.util',
     'delphin.mrs.semi',
     'delphin.mrs.config',
+    'delphin.mrs.path',
 ]
 index = Api.build_index(delphin, exclude=excludes)
 doc.data['links'] = []

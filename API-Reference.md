@@ -1,7 +1,7 @@
 > [[Home]] ▸ **API Reference**
 
 This is the API documentation for pyDelphin
-[v0.5.1](https://github.com/delph-in/pydelphin/releases/tag/v0.5.1).
+[v0.6.0](https://github.com/delph-in/pydelphin/releases/tag/v0.6.0).
 
 # Index
 
@@ -26,14 +26,14 @@ This is the API documentation for pyDelphin
 * [delphin.mrs](delphin.mrs)
 * [delphin.mrs.compare](delphin.mrs.compare)
 * [delphin.mrs.components](delphin.mrs.components)
-* [delphin.mrs.config](delphin.mrs.config)
 * [delphin.mrs.dmrx](delphin.mrs.dmrx)
 * [delphin.mrs.eds](delphin.mrs.eds)
 * [delphin.mrs.mrx](delphin.mrs.mrx)
-* [delphin.mrs.path](delphin.mrs.path)
+* [delphin.mrs.penman](delphin.mrs.penman)
 * [delphin.mrs.query](delphin.mrs.query)
 * [delphin.mrs.simpledmrs](delphin.mrs.simpledmrs)
 * [delphin.mrs.simplemrs](delphin.mrs.simplemrs)
+* [delphin.mrs.vpm](delphin.mrs.vpm)
 * [delphin.mrs.xmrs](delphin.mrs.xmrs)
 * [delphin.tdl](delphin.tdl)
 * [delphin.tfs](delphin.tfs)
@@ -64,7 +64,8 @@ This is the API documentation for pyDelphin
 * [delphin.mrs.components.Node](delphin.mrs.components#Node)
 * [delphin.mrs.components.Pred](delphin.mrs.components#Pred)
 * [delphin.mrs.eds.Eds](delphin.mrs.eds#Eds)
-* [delphin.mrs.path.XmrsPathNode](delphin.mrs.path#XmrsPathNode)
+* [delphin.mrs.penman.XMRSCodec](delphin.mrs.penman#XMRSCodec)
+* [delphin.mrs.vpm.VPM](delphin.mrs.vpm#VPM)
 * [delphin.mrs.xmrs.Dmrs](delphin.mrs.xmrs#Dmrs)
 * [delphin.mrs.xmrs.Mrs](delphin.mrs.xmrs#Mrs)
 * [delphin.mrs.xmrs.Xmrs](delphin.mrs.xmrs#Xmrs)
@@ -137,24 +138,10 @@ This is the API documentation for pyDelphin
 * [delphin.mrs.mrx.load](delphin.mrs.mrx#load)
 * [delphin.mrs.mrx.loads](delphin.mrs.mrx#loads)
 * [delphin.mrs.mrx.serialize](delphin.mrs.mrx#serialize)
-* [delphin.mrs.path.axis\_sort](delphin.mrs.path#axis_sort)
-* [delphin.mrs.path.copy](delphin.mrs.path#copy)
-* [delphin.mrs.path.explore](delphin.mrs.path#explore)
-* [delphin.mrs.path.find\_node](delphin.mrs.path#find_node)
-* [delphin.mrs.path.find\_paths](delphin.mrs.path#find_paths)
-* [delphin.mrs.path.follow](delphin.mrs.path#follow)
-* [delphin.mrs.path.format](delphin.mrs.path#format)
-* [delphin.mrs.path.get\_nodeids](delphin.mrs.path#get_nodeids)
-* [delphin.mrs.path.get\_preds](delphin.mrs.path#get_preds)
-* [delphin.mrs.path.headed](delphin.mrs.path#headed)
-* [delphin.mrs.path.link\_is\_directed](delphin.mrs.path#link_is_directed)
-* [delphin.mrs.path.match](delphin.mrs.path#match)
-* [delphin.mrs.path.merge](delphin.mrs.path#merge)
-* [delphin.mrs.path.read\_path](delphin.mrs.path#read_path)
-* [delphin.mrs.path.reify\_xmrs](delphin.mrs.path#reify_xmrs)
-* [delphin.mrs.path.step\_sort](delphin.mrs.path#step_sort)
-* [delphin.mrs.path.subpaths](delphin.mrs.path#subpaths)
-* [delphin.mrs.path.walk](delphin.mrs.path#walk)
+* [delphin.mrs.penman.dump](delphin.mrs.penman#dump)
+* [delphin.mrs.penman.dumps](delphin.mrs.penman#dumps)
+* [delphin.mrs.penman.load](delphin.mrs.penman#load)
+* [delphin.mrs.penman.loads](delphin.mrs.penman#loads)
 * [delphin.mrs.query.bound\_variables](delphin.mrs.query#bound_variables)
 * [delphin.mrs.query.find\_argument\_target](delphin.mrs.query#find_argument_target)
 * [delphin.mrs.query.find\_quantifier](delphin.mrs.query#find_quantifier)
@@ -182,6 +169,7 @@ This is the API documentation for pyDelphin
 * [delphin.mrs.simplemrs.loads](delphin.mrs.simplemrs#loads)
 * [delphin.mrs.simplemrs.serialize](delphin.mrs.simplemrs#serialize)
 * [delphin.mrs.simplemrs.tokenize](delphin.mrs.simplemrs#tokenize)
+* [delphin.mrs.vpm.load](delphin.mrs.vpm#load)
 * [delphin.mrs.xmrs.Rmrs](delphin.mrs.xmrs#Rmrs)
 * [delphin.tdl.lex](delphin.tdl#lex)
 * [delphin.tdl.parse](delphin.tdl#parse)
@@ -206,6 +194,5 @@ This is the API documentation for pyDelphin
 * [delphin.exceptions.XmrsSerializationError](delphin.exceptions#XmrsSerializationError)
 * [delphin.exceptions.XmrsStructureError](delphin.exceptions#XmrsStructureError)
 * [delphin.exceptions.XmrsWarning](delphin.exceptions#XmrsWarning)
-* [delphin.mrs.path.XmrsPathError](delphin.mrs.path#XmrsPathError)
 
 
