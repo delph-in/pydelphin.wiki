@@ -1,61 +1,93 @@
 
  > [[Home]] ▸ [[Tutorials]] ▸ **Command-line Tutorial**
 
-The provided `pyDelphin` top-level script enables you to perform some
-actions at the command-line instead of programmatically through the API.
-With `pyDelphin`, you can filter and select from [incr tsdb()] profiles,
-write sub-profiles, and apply operations to the data. The pyDelphin
-code takes care of filling in default values and escaping delimiters for
-you. For example, to select the `i-id` and `i-input` fields from the
-`item` table and print them to stdout, use the select sub-command:
+PyDelphin provides a top-level script which makes some actions more
+accessible from the command line. If you're working from the code
+repository, the script is called `delphin.sh`. If you've installed
+PyDelphin via `pip`, it is available systemwide as `delphin`. For this
+tutorial, it is assumed you've installed PyDelphin.
+
+The `delphin` command has several subcommands, described below.
+
+# convert
+
+The `convert` subcommand enables conversion of various \*MRS
+representations. You provide `--from` and `--to` arguments to select
+the representations (the default for both is `simplemrs`). Here is an
+example of converting SimpleMRS to JSON-serialized DMRS:
 
 ```bash
-$ ./pyDelphin --input ~/logon/dfki/jacy/tsdb/gold/mrs \
-              select item:i-id@i-input
+$ echo '[ "It rains." TOP: h0 RELS: < [ _rain_v_1<3:8> LBL: h1 ARG0: e2 ] > HCONS: < h0 qeq h1 > ]' \
+  | delphin convert --to dmrs-json
+[{"surface": "It rains.", "links": [{"to": 10000, "rargname": null, "from": 0, "post": "H"}], "nodes": [{"sortinfo": {"cvarsort": "e"}, "lnk": {"to": 8, "from": 3}, "nodeid": 10000, "predicate": "_rain_v_1"}]}]
+
+```
+
+As the default for `--from` and `--to` is `simplemrs`, it can be used to
+easily "pretty-print" an MRS (if you execute this in a terminal, you'll
+notice syntax highlighting as well):
+
+```bash
+$ echo '[ "It rains." TOP: h0 RELS: < [ _rain_v_1<3:8> LBL: h1 ARG0: e2 ] > HCONS: < h0 qeq h1 > ]' \
+  | delphin convert --pretty-print
+[ "It rains."
+  TOP: h0
+  RELS: < [ _rain_v_1<3:8> LBL: h1 ARG0: e2 ] >
+  HCONS: < h0 qeq h1 > ]
+
+```
+
+Some formats are export-only, such as `dmrs-tikz`:
+
+```bash
+$ echo '[ "It rains." TOP: h0 RELS: < [ _rain_v_1<3:8> LBL: h1 ARG0: e2 ] > HCONS: < h0 qeq h1 > ]' \
+  | delphin convert --to dmrs-tikz
+\documentclass{standalone}
+
+\usepackage{tikz-dependency}
+\usepackage{relsize}
+[...]
+
+```
+
+See `delphin convert --help` for more information.
+
+# select
+
+The select command selects data from an [incr tsdb()] profile. For
+example, if you want to get the `i-id` and `i-input` fields from a
+profile, do this:
+
+```bash
+$ delphin select item:i-id@i-input ~/grammars/jacy/tsdb/gold/mrs/
 11@雨 が 降っ た ．
 21@太郎 が 吠え た ．
 [..]
 
 ```
 
- > NOTE: the `pyDelphin` executable name is being reviewed. It may be
- > altered in future versions of pyDelphin.
-
-The `pyDelphin` script has several sub-commands with their own options,
-similar to how Subversion has `svn commit` and `svn update`. The
-current set of sub-commands is:
-
-  * select |selecting and printing data from an [incr tsdb()] profile
-  * mkprof |output a new [incr tsdb()] profile or skeleton
-  * compare|compare bags of MRSs (a lightweight way to see if
-              performance has changed in a profile)
-
-Some options of pyDelphin work for all sub-commands, while others work
-only for a specific command. Try running `pyDelphin -h` to get global
-help, and `pyDelphin {command} -h` to get help specific to a `{command}`.
-
-If you want to, for example, remove the spaces in i-input, you can
-use `--apply` to apply a Python expression to the field. The
-expression is applied on every column specified, and the variable
-`x` is the value at the current column.
+The `--join` command is useful for getting data from separate tables
+that are linked by a common key. A common use of `--join` is for `parse`
+and `result` tables:
 
 ```bash
-$ ./pyDelphin --input ~/logon/dfki/jacy/tsdb/gold/mrs \
-              --apply item:i-input "x.replace(' ','')" \
-              select item:i-id@i-input
-11@雨が降った．
-21@太郎が吠えた．
+$ delphin select --join parse,result parse:i-id@result:mrs ~/grammars/jacy/tsdb/gold/mrs/
+11@[ LTOP: h1 INDEX: e2 ... ]
 [..]
+
 ```
 
-The variable `row` is also available in the expression if a column
-specifier is provided. It is a dictionary containing all data in the
-row, so this is equivalent to the previous:
+The select command, as well as mkprof and compare, can take filters or
+applicators to affect the data that is selected. If you want to, for
+example, remove the spaces in i-input, you can use `--apply` to apply a
+Python expression to the field. The expression is applied on every
+column specified, and the variable `x` is the value at the current
+column.
 
 ```bash
-$ ./pyDelphin --input ~/logon/dfki/jacy/tsdb/gold/mrs \
-              --apply item:i-input "row['i-input'].replace(' ','')" \
-              select item:i-id@i-input
+$ delphin select --apply 'item:i-input=x.replace(" ","")' \
+                 item:i-id@i-input \
+                 ~/grammars/jacy/tsdb/gold/mrs/
 11@雨が降った．
 21@太郎が吠えた．
 [..]
@@ -68,38 +100,41 @@ as True or False. The command below finds all items that have the word
 "雨":
 
 ```bash
-$ ./pyDelphin --input ~/logon/dfki/jacy/tsdb/gold/mrs \
-              --filter item:i-input "'雨' in x" \
-              select item:i-id@i-input
+$ delphin select --filter 'item:i-input="雨" in x' \
+                 item:i-id@i-input \
+                 ~/grammars/jacy/tsdb/gold/mrs/
 11@雨 が 降っ た ．
 71@太郎 が タバコ を 次郎 に 雨 が 降る と 賭け た ．
 81@太郎 が 雨 が 降っ た こと を 知っ て い た ．
 ```
 
-The `--cascade-filters` option, if set, filters rows in tables that
-depend on a filtered table. For example, we can select the MRSs of
-items whose i-input contains the word "雨":
+In addition to `x`, the variable `row` is available for `--apply` and
+`--filter` expressions, and takes the shape of a dictionary containing
+all data in a row of the table.
 
-```bash
-$ ./pyDelphin --input ~/logon/dfki/jacy/tsdb/gold/mrs \
-              --filter item:i-input "'雨' in x" --cascade-filters \
-              select result:mrs
-[ LTOP: h1 INDEX: e2 [ e TENSE: PAST MOOD: INDICATIVE PROG: - PERF: - SF: PROP ASPECT: DEFAULT_ASPECT PASS: - ] RELS: < [ udef_q_rel<0:1> LBL: h3 ARG0: x6 [ x PERS: 3 ] RSTR: h5 BODY: h4 ] [ "_ame_n_rel"<0:1> LBL: h7 ARG0: x6 ] [ "_furu_v_1_rel"<2:3> LBL: h8 ARG0: e2 ARG1: x6 ] > HCONS: < h5 qeq h7 > ]
-[ LTOP: h1 INDEX: e2 [ e TENSE: PAST MOOD: INDICATIVE PROG: + PERF: - SF: PROP ASPECT: DEFAULT_ASPECT PASS: - ] RELS: < [ def_q_rel<0:1> LBL: h3 ARG0: x4 RSTR: h5 BODY: h6 ] [ named_rel<0:1> LBL: h7 ARG0: x4 CARG: "tarou_2" ] [ udef_q_rel<2:3> LBL: h8 ARG0: x11 [ x PERS: 3 ] RSTR: h10 BODY: h9 ] [ "_ame_n_rel"<2:3> LBL: h12 ARG0: x11 ] [ "_furu_v_1_rel"<4:5> LBL: h13 ARG0: e14 [ e TENSE: PAST MOOD: INDICATIVE PROG: - PERF: - SF: PROP ASPECT: DEFAULT_ASPECT PASS: - ] ARG1: x11 ] [ "_koto_n_nom_rel"<6:7> LBL: h15 ARG0: x16 ARG1: h17 ] [ udef_q_rel<6:7> LBL: h18 ARG0: x16 RSTR: h20 BODY: h19 ] [ "_shiru_v_1_rel"<8:9> LBL: h21 ARG0: e2 ARG1: x4 ARG2: x16 ] > HCONS: < h5 qeq h7 h10 qeq h12 h20 qeq h15 h17 qeq h13 > ]
-```
+See `delphin select --help` for more information.
+
+# mkprof
 
 Rather than selecting data to send to stdout, you can also output a
-new [incr tsdb()] profile with the `mkprof` sub-command. The new profile
-contains the tables and rows of the input profile after filters and
-applications have been used. By default, the relations file of the
-input profile is copied, but it is possible to use a different one
-with the `--relations` option. For example, the following command
-refreshes a profile to a new relations file:
+new [incr tsdb()] profile with the `mkprof` command. If a profile is
+given via the `--source` option, the relations file of the source
+profile is used by default, and you may use filters and applicators to
+alter the data used in creating the new profile. Otherwise, the
+`--relations` option is required, and the input may be a file of
+sentences via the `--input` option, or a stream of sentences via stdin.
+Sentences via file or stdin can be prefixed with an asterisk, in which
+case they are considered ungrammatical (`i-wf` is set to `0`). Here is
+an example:
 
 ```bash
-$ ./pyDelphin --input ~/logon/dfki/jacy/tsdb/gold/mrs \
-              mkprof ~/logon/dfki/jacy/tsdb/gold/mrs-refreshed \
-              --relations ~/logon/lingo/lkb/src/tsdb/skeletons/english/Relations
+$ echo -e "A dog barks.\n*Dog barks a." \
+  | delphin mkprof \
+      --relations ~/logon/lingo/lkb/src/tsdb/skeletons/english/Relations \
+      newprof
+9746   bytes  relations
+67     bytes  item
+
 ```
 
 Using filters, sub-profiles can be created, which may be useful for
@@ -107,8 +142,37 @@ testing different parameters. For example, to create a sub-profile
 with only items whose i-length is less than 10, do this:
 
 ```bash
-$ ./pyDelphin --input ~/logon/dfki/jacy/tsdb/gold/mrs \
+$ delphin mkprof --filter 'item:i-length=int(x) < 10' \
+                 --source ~/grammars/jacy/tsdb/gold/mrs/ \
+                 mrs-short
+9067   bytes  relations
+12515  bytes  item
+
+$ delpihpyDelphin --input ~/logon/dfki/jacy/tsdb/gold/mrs \
               --filter item:i-length "int(x) < 10"
               mkprof ~/logon/dfki/jacy/tsdb/gold/mrs-short
 ```
 
+See `delphin mkprof --help` for more information.
+
+# compare
+
+The compare command is a lightweight way to compare bags of MRSs, e.g.,
+to detect changes in a profile run with different versions of the
+grammar.
+
+```bash
+$ delphin compare ~/grammars/jacy/tsdb/current/mrs/ \
+                  ~/grammars/jacy/tsdb/gold/mrs/
+11  <1,0,1>
+21  <1,0,1>
+31  <3,0,1>
+[..]
+
+```
+
+See `delphin compare --help` for more information.
+
+Also, the [gTest](https://github.com/goodmami/gtest) application is a
+more fully-featured profile comparer, as is
+[[incr tsdb()]](http://moin.delph-in.net/ItsdbTop) itself.
