@@ -148,9 +148,6 @@ $ delphin mkprof --filter 'item:i-length=int(x) < 10' \
 9067   bytes  relations
 12515  bytes  item
 
-$ delpihpyDelphin --input ~/logon/dfki/jacy/tsdb/gold/mrs \
-              --filter item:i-length "int(x) < 10"
-              mkprof ~/logon/dfki/jacy/tsdb/gold/mrs-short
 ```
 
 See `delphin mkprof --help` for more information.
