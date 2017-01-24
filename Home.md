@@ -19,6 +19,7 @@ code.
   * [[Itsdb Tutorial]] - Getting started working with [incr tsdb()] profiles
   * [[Command-line Tutorial]] - Perform basic operations from the command line
 * [Getting Involved][] - how to report issues and contribute code
+* [[Troubleshooting]] - known errors
 
 ## See Also...
 
