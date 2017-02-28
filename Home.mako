@@ -1,23 +1,32 @@
-pyDelphin is a [Python3](http://python.org) package with classes and functions
+PyDelphin is a [Python](http://python.org) package with classes and functions
 for interacting with [DELPH-IN](http://delph-in.net) representations, such
 as Minimal Recursion Semantics (MRS), [incr tsdb()] profiles, and TDL
 code.
 
 ## Documentation
 
-* [Getting Started][] - requirements and installation
-* [[API Reference]] - pyDelphin code documentation
-  * [[delphin.interfaces]] - Python bindings for external tools like ACE
+* [Installation][]
+* [[Tutorials]] - practical examples and instructions
+  * [[Command-line Tutorial]] - how to use the `delphin` utility
+  * [[Ace Tutorial]] - Interacting with the ACE processor from Python
+  * [[Itsdb Tutorial]] - How to work with [incr tsdb()] profiles
+* [[API Reference]] - PyDelphin code documentation
+  * [[delphin.interfaces]] - Python interfaces for external tools
+    * [[delphin.interfaces.ace]] - parse and generate with ACE
+    * [[delphin.interfaces.rest]] - request parse results from a web service
   * [[delphin.itsdb]] - querying or operating on [incr tsdb()] profiles
   * [[delphin.derivation]] - working with UDF derivation trees
   * [[delphin.mrs]] - reading, writing, converting, and interacting with \*MRS data
+    * [[delphin.mrs.xmrs]] - internal \*MRS objects
+    * [[delphin.mrs.query]] - inspect \*MRS objects
+    * [[delphin.mrs.simplemrs]] - the SimpleMRS format
+    * [[delphin.mrs.dmrx]] - the XML format for DMRS
+    * [[delphin.mrs.eds]] - Elementary Dependency Structures
+    * [[delphin.mrs.penman]] - the PENMAN encoding for \*MRS
+    * [[(more...)|delphin.mrs#modules]]
   * [[delphin.tdl]] - parsing and querying TDL code
   * [[delphin.extra]] - Helpful extras, like [Pygments](http://pygments.org)-based
     syntax highlighters
-* [[Tutorials]] - practical examples and instructions
-  * [[Ace Tutorial]] - Interacting with the ACE processor from Python
-  * [[Itsdb Tutorial]] - Getting started working with [incr tsdb()] profiles
-  * [[Command-line Tutorial]] - Perform basic operations from the command line
 * [Getting Involved][] - how to report issues and contribute code
 
 ## See Also...
@@ -27,7 +36,7 @@ code.
 * [ACE](http://sweaglesw.com/linguistics/ace/) - the Answer Constraint Engine,
   an efficient processor for DELPH-IN HPSG grammars
 * [Demophin](https://github.com/goodmami/demophin) - a web demo powered by
-  pyDelphin and ACE
+  PyDelphin and ACE
 
 [Getting Started]: ../tree/master/README.md#installation-and-requirements
 [Getting Involved]: ../tree/master/CONTRIBUTING.md

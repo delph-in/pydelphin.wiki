@@ -44,7 +44,7 @@ doc.render("delphin.mrs.components.mako", page="delphin.mrs.components", name="d
 <%namespace file="ghw-base.md" import="*" />\
 ${ breadcrumb(['Home', 'API Reference']) }
 
-This is the API documentation for pyDelphin
+This is the API documentation for PyDelphin
 [v${ver}](https://github.com/delph-in/pydelphin/releases/tag/v${ver}).
 
 # Index

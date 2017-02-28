@@ -1,6 +1,6 @@
 > [[Home]] ▸ **API Reference**
 
-This is the API documentation for pyDelphin
+This is the API documentation for PyDelphin
 [v0.6.0](https://github.com/delph-in/pydelphin/releases/tag/v0.6.0).
 
 # Index

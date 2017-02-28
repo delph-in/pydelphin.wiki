@@ -31,6 +31,21 @@ delphin.itsdb.**ItsdbProfile**(_path, filters=None, applicators=None, index=True
 
 A [incr tsdb()] profile, analyzed and ready for reading or writing.
 
+Args:
+* path - The path of the directory containing the profile
+* filters - A list of tuples [(table, cols, condition)] such
+  that only rows in table where condition(row, row[col])
+  evaluates to a non-false value are returned; filters are
+  tested in order for a table.
+* applicators - A list of tuples [(table, cols, function)]
+  which will be used when reading rows from a table---the
+  function will be applied to the contents of the column
+  cell in the table. For each table, each column-function
+  pair will be applied in order. Applicators apply after
+  the filters.
+* index - If `True`, indices are created based on the keys of
+  each table.
+
 
 Methods:
 
@@ -137,6 +152,8 @@ delphin.itsdb.**ItsdbSkeleton**(_path, filters=None, applicators=None, index=Tru
 
 
 A [incr tsdb()] skeleton, analyzed and ready for reading or writing.
+
+See [ItsdbProfile] for initialization parameters.
 
 
 Methods:

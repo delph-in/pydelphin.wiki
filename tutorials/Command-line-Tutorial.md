@@ -1,11 +1,18 @@
 
  > [[Home]] ▸ [[Tutorials]] ▸ **Command-line Tutorial**
 
-PyDelphin provides a top-level script which makes some actions more
-accessible from the command line. If you're working from the code
-repository, the script is called `delphin.sh`. If you've installed
-PyDelphin via `pip`, it is available systemwide as `delphin`. For this
-tutorial, it is assumed you've installed PyDelphin.
+While PyDelphin primarily exists as a library to be used by other
+software, for convenience it also provides a top-level script for some
+common actions. There are two ways to call this script, depending on how
+you installed PyDelphin:
+
+- `delphin.sh` - if you've downloaded the PyDelphin source files, this
+  script is available in the top directory of the code
+- `delphin` - if you've installed PyDelphin via `pip`, it is available
+  system-wide as `delphin` (without the `.sh`)
+
+For this tutorial, it is assumed you've installed PyDelphin via `pip`
+and thus use the second form.
 
 The `delphin` command has several subcommands, described below.
 
@@ -172,4 +179,4 @@ See `delphin compare --help` for more information.
 
 Also, the [gTest](https://github.com/goodmami/gtest) application is a
 more fully-featured profile comparer, as is
-[[incr tsdb()]](http://moin.delph-in.net/ItsdbTop) itself.
+[\[incr tsdb()\]](http://moin.delph-in.net/ItsdbTop) itself.

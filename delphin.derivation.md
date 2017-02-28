@@ -110,7 +110,7 @@ Methods:
   
   
 * <a name="UdfTerminal-to_dict" href="#UdfTerminal-to_dict">`#`</a>
-  UdfTerminal.**to_dict**(_fields=('daughters', 'entity', 'id', 'start', 'head', 'form', 'type', 'score', 'end', 'tokens'), labels=None_)
+  UdfTerminal.**to_dict**(_fields=('entity', 'tokens', 'score', 'form', 'id', 'type', 'end', 'start', 'daughters', 'head'), labels=None_)
   
   Encode the node as a dictionary suitable for JSON serialization.
   
@@ -162,7 +162,7 @@ Methods:
   
   
 * <a name="UdfNode-to_dict" href="#UdfNode-to_dict">`#`</a>
-  UdfNode.**to_dict**(_fields=('daughters', 'entity', 'id', 'start', 'head', 'form', 'type', 'score', 'end', 'tokens'), labels=None_)
+  UdfNode.**to_dict**(_fields=('entity', 'tokens', 'score', 'form', 'id', 'type', 'end', 'start', 'daughters', 'head'), labels=None_)
   
   Encode the node as a dictionary suitable for JSON serialization.
   
@@ -236,7 +236,7 @@ Methods:
   
   
 * <a name="Derivation-to_dict" href="#Derivation-to_dict">`#`</a>
-  Derivation.**to_dict**(_fields=('daughters', 'entity', 'id', 'start', 'head', 'form', 'type', 'score', 'end', 'tokens'), labels=None_)
+  Derivation.**to_dict**(_fields=('entity', 'tokens', 'score', 'form', 'id', 'type', 'end', 'start', 'daughters', 'head'), labels=None_)
   
   Encode the node as a dictionary suitable for JSON serialization.
   
