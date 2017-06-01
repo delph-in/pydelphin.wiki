@@ -1,7 +1,7 @@
 > [[Home]] ▸ **API Reference**
 
 This is the API documentation for PyDelphin
-[v0.6.0](https://github.com/delph-in/pydelphin/releases/tag/v0.6.0).
+[v0.6.2](https://github.com/delph-in/pydelphin/releases/tag/v0.6.2).
 
 # Index
 
@@ -50,6 +50,7 @@ This is the API documentation for PyDelphin
 * [delphin.interfaces.ace.AceGenerator](delphin.interfaces.ace#AceGenerator)
 * [delphin.interfaces.ace.AceParser](delphin.interfaces.ace#AceParser)
 * [delphin.interfaces.ace.AceProcess](delphin.interfaces.ace#AceProcess)
+* [delphin.interfaces.ace.AceTransferer](delphin.interfaces.ace#AceTransferer)
 * [delphin.interfaces.base.ParseResponse](delphin.interfaces.base#ParseResponse)
 * [delphin.interfaces.base.ParseResult](delphin.interfaces.base#ParseResult)
 * [delphin.interfaces.rest.DelphinRestClient](delphin.interfaces.rest#DelphinRestClient)
@@ -86,6 +87,8 @@ This is the API documentation for PyDelphin
 * [delphin.interfaces.ace.generate\_from\_iterable](delphin.interfaces.ace#generate_from_iterable)
 * [delphin.interfaces.ace.parse](delphin.interfaces.ace#parse)
 * [delphin.interfaces.ace.parse\_from\_iterable](delphin.interfaces.ace#parse_from_iterable)
+* [delphin.interfaces.ace.transfer](delphin.interfaces.ace#transfer)
+* [delphin.interfaces.ace.transfer\_from\_iterable](delphin.interfaces.ace#transfer_from_iterable)
 * [delphin.interfaces.rest.parse](delphin.interfaces.rest#parse)
 * [delphin.interfaces.rest.parse\_from\_iterable](delphin.interfaces.rest#parse_from_iterable)
 * [delphin.itsdb.apply\_rows](delphin.itsdb#apply_rows)

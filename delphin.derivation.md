@@ -110,7 +110,7 @@ Methods:
   
   
 * <a name="UdfTerminal-to_dict" href="#UdfTerminal-to_dict">`#`</a>
-  UdfTerminal.**to_dict**(_fields=('entity', 'tokens', 'score', 'form', 'id', 'type', 'end', 'start', 'daughters', 'head'), labels=None_)
+  UdfTerminal.**to_dict**(_fields=('entity', 'start', 'tokens', 'form', 'head', 'daughters', 'score', 'end', 'type', 'id'), labels=None_)
   
   Encode the node as a dictionary suitable for JSON serialization.
   
@@ -162,7 +162,7 @@ Methods:
   
   
 * <a name="UdfNode-to_dict" href="#UdfNode-to_dict">`#`</a>
-  UdfNode.**to_dict**(_fields=('entity', 'tokens', 'score', 'form', 'id', 'type', 'end', 'start', 'daughters', 'head'), labels=None_)
+  UdfNode.**to_dict**(_fields=('entity', 'start', 'tokens', 'form', 'head', 'daughters', 'score', 'end', 'type', 'id'), labels=None_)
   
   Encode the node as a dictionary suitable for JSON serialization.
   
@@ -202,6 +202,18 @@ Methods:
   nodes, this will return None.
   
   
+* <a name="UdfNode-preterminals" href="#UdfNode-preterminals">`#`</a>
+  UdfNode.**preterminals**()
+  
+  Return the list of preterminals (i.e. lexical grammar-entities).
+  
+  
+* <a name="UdfNode-terminals" href="#UdfNode-terminals">`#`</a>
+  UdfNode.**terminals**()
+  
+  Return the list of terminals (i.e. lexical units).
+  
+  
 
 ## Derivation
 
@@ -236,7 +248,7 @@ Methods:
   
   
 * <a name="Derivation-to_dict" href="#Derivation-to_dict">`#`</a>
-  Derivation.**to_dict**(_fields=('entity', 'tokens', 'score', 'form', 'id', 'type', 'end', 'start', 'daughters', 'head'), labels=None_)
+  Derivation.**to_dict**(_fields=('entity', 'start', 'tokens', 'form', 'head', 'daughters', 'score', 'end', 'type', 'id'), labels=None_)
   
   Encode the node as a dictionary suitable for JSON serialization.
   
@@ -274,6 +286,18 @@ Methods:
   format, lexical types follow entities of preterminal nodes,
   joined by an at-sign (`@`). In regular UDF or non-preterminal
   nodes, this will return None.
+  
+  
+* <a name="Derivation-preterminals" href="#Derivation-preterminals">`#`</a>
+  Derivation.**preterminals**()
+  
+  Return the list of preterminals (i.e. lexical grammar-entities).
+  
+  
+* <a name="Derivation-terminals" href="#Derivation-terminals">`#`</a>
+  Derivation.**terminals**()
+  
+  Return the list of terminals (i.e. lexical units).
   
   
 * <a name="Derivation-from_string" href="#Derivation-from_string">`#`</a>

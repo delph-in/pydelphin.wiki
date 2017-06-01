@@ -144,6 +144,29 @@ Methods:
     original file was.
   
   
+* <a name="ItsdbProfile-exists" href="#ItsdbProfile-exists">`#`</a>
+  ItsdbProfile.**exists**(_table=None_)
+  
+  Return True if the profile or a table exist.
+  
+  If *table* is `None`, this function returns True if the root
+  directory exists and contains a valid relations file. If *table*
+  is given, the function returns True if the table exists as a
+  file (even if empty). Otherwise it returns False.
+  
+  
+* <a name="ItsdbProfile-size" href="#ItsdbProfile-size">`#`</a>
+  ItsdbProfile.**size**(_table=None_)
+  
+  Return the size, in bytes, of the profile or *table*.
+  
+  If *table* is `None`, this function returns the size of the
+  whole profile (i.e. the sum of the table sizes). Otherwise, it
+  returns the size of *table*.
+  
+  Note: if the file is gzipped, it returns the compressed size.
+  
+  
 
 ## ItsdbSkeleton
 
@@ -251,6 +274,29 @@ Methods:
     filenames will have `.gz` appended. If `False`, only
     write out text files. If `None`, use whatever the
     original file was.
+  
+  
+* <a name="ItsdbSkeleton-exists" href="#ItsdbSkeleton-exists">`#`</a>
+  ItsdbSkeleton.**exists**(_table=None_)
+  
+  Return True if the profile or a table exist.
+  
+  If *table* is `None`, this function returns True if the root
+  directory exists and contains a valid relations file. If *table*
+  is given, the function returns True if the table exists as a
+  file (even if empty). Otherwise it returns False.
+  
+  
+* <a name="ItsdbSkeleton-size" href="#ItsdbSkeleton-size">`#`</a>
+  ItsdbSkeleton.**size**(_table=None_)
+  
+  Return the size, in bytes, of the profile or *table*.
+  
+  If *table* is `None`, this function returns the size of the
+  whole profile (i.e. the sum of the table sizes). Otherwise, it
+  returns the size of *table*.
+  
+  Note: if the file is gzipped, it returns the compressed size.
   
   
 

@@ -1,21 +1,21 @@
 > [[Home]] ▸ [[API Reference]] ▸ [delphin](delphin) ▸ [interfaces](delphin.interfaces) ▸ **ace**
 
 
-An interface for the ACE parser/generator.
+An interface for the ACE processor.
 
 This module provides classes and functions for managing interactive
 communication with an open ACE process.
 
-The [AceParser] and [AceGenerator] classes are used for parsing and
-generating with ACE. Both are subclasses of [AceProcess], which connects
-to ACE in the background, and sends it data via its stdin and receives
-responses via its stdout. Responses from ACE are interpreted so the data
-is more accessible in Python.
+The [AceParser], [AceTransferer], and [AceGenerator] classes are used
+for parsing, transferring, and generating with ACE. All are subclasses
+of [AceProcess], which connects to ACE in the background, sends it data
+via its stdin, and receives responses via its stdout. Responses from ACE
+are interpreted so the data is more accessible in Python.
 
-:warning: *Instantiating [AceParser] or [AceGenerator] opens ACE in a
-subprocess, so take care to [close](#AceProcess-close) the process when
-finished (or, alternatively, instantiate the class in a context
-manager).*
+:warning: *Instantiating [AceParser], [AceTransferer], or [AceGenerator]
+opens ACE in a subprocess, so take care to [close](#AceProcess-close)
+the process when finished (or, alternatively, instantiate the class in a
+context manager).*
 
 Interpreted responses are stored in a dictionary-like [ParseResponse]
 object. When queried like a dictionary, these objects return the raw
@@ -35,21 +35,26 @@ is an example of parsing a sentence with [AceParser]:
 <Xmrs object (udef cat sleep) at 139880862399696>
 ```
 
-Several functions exist for non-interactive communication with ACE:
-[parse()] and [parse_from_iterable()] open and close an AceParser
-instance; and [generate()] and [generate_from_iterable()] open and
-close an [AceGenerator] instance. Note that these functions open a new
-ACE subprocess every time they are called, so if you have many items to
-process, it is more efficient to use [parse_from_iterable()] or
+Functions exist for non-interactive communication with ACE: [parse()]
+and [parse_from_iterable()] open and close an AceParser instance;
+[transfer()] and [transfer_from_iterable()] open and close an
+AceTransferer instance; and [generate()] and [generate_from_iterable()]
+open and close an [AceGenerator] instance. Note that these functions
+open a new ACE subprocess every time they are called, so if you have
+many items to process, it is more efficient to use
+[parse_from_iterable()], [transfer_from_iterable()], or
 [generate_from_iterable()] than the single-item versions.
 
 Requires: ACE (http://sweaglesw.org/linguistics/ace/)
 
 [AceProcess]: #AceProcess
 [AceParser]: #AceParser
+[AceTransferer]: #AceTransferer
 [AceGenerator]: #AceGenerator
 [parse()]: #parse
 [parse_from_iterable()]: #parse_from_iterable
+[transfer()]: #transfer
+[transfer_from_iterable()]: #transfer_from_iterable
 [generate()]: #generate
 [generate_from_iterable()]: #generate_from_iterable
 [ParseResponse]: delphin.interfaces.base#ParseResponse
@@ -81,6 +86,8 @@ Args:
   assumed to be callable via `ace`
 * env (dict) - environment variables to pass to the ACE
   subprocess
+* tsdbinfo - if True and ACE is compatible, gather additional
+  information from ACE's --tsdb-stdout option
 
 
 Methods:
@@ -134,6 +141,17 @@ Methods:
   Send *datum* (e.g. a sentence or MRS) to ACE.
   
   
+* <a name="AceParser-receive" href="#AceParser-receive">`#`</a>
+  AceParser.**receive**()
+  
+  Return the stdout response from ACE.
+  
+  Warning:
+  
+  Reading beyond the last line of stdout from ACE can cause
+  the process to hang while it waits for the next line.
+  
+  
 * <a name="AceParser-interact" href="#AceParser-interact">`#`</a>
   AceParser.**interact**(_datum_)
   
@@ -146,8 +164,28 @@ Methods:
   Close the ACE process.
   
   
-* <a name="AceParser-receive" href="#AceParser-receive">`#`</a>
-  AceParser.**receive**()
+
+## AceTransferer
+
+<a name="AceTransferer" href="#AceTransferer">`#`</a>
+delphin.interfaces.ace.**AceTransferer**(_grm, cmdargs=None, executable=None, env=None, tsdbinfo=False, kwargs_)
+
+
+A class for managing transfer requests with ACE.
+
+See [AceProcess] for initialization parameters.
+
+
+Methods:
+
+* <a name="AceTransferer-send" href="#AceTransferer-send">`#`</a>
+  AceTransferer.**send**(_datum_)
+  
+  Send *datum* (e.g. a sentence or MRS) to ACE.
+  
+  
+* <a name="AceTransferer-receive" href="#AceTransferer-receive">`#`</a>
+  AceTransferer.**receive**()
   
   Return the stdout response from ACE.
   
@@ -155,6 +193,18 @@ Methods:
   
   Reading beyond the last line of stdout from ACE can cause
   the process to hang while it waits for the next line.
+  
+  
+* <a name="AceTransferer-interact" href="#AceTransferer-interact">`#`</a>
+  AceTransferer.**interact**(_datum_)
+  
+  Send *datum* to ACE and return the response.
+  
+  
+* <a name="AceTransferer-close" href="#AceTransferer-close">`#`</a>
+  AceTransferer.**close**()
+  
+  Close the ACE process.
   
   
 
@@ -177,6 +227,17 @@ Methods:
   Send *datum* (e.g. a sentence or MRS) to ACE.
   
   
+* <a name="AceGenerator-receive" href="#AceGenerator-receive">`#`</a>
+  AceGenerator.**receive**()
+  
+  Return the stdout response from ACE.
+  
+  Warning:
+  
+  Reading beyond the last line of stdout from ACE can cause
+  the process to hang while it waits for the next line.
+  
+  
 * <a name="AceGenerator-interact" href="#AceGenerator-interact">`#`</a>
   AceGenerator.**interact**(_datum_)
   
@@ -187,17 +248,6 @@ Methods:
   AceGenerator.**close**()
   
   Close the ACE process.
-  
-  
-* <a name="AceGenerator-receive" href="#AceGenerator-receive">`#`</a>
-  AceGenerator.**receive**()
-  
-  Return the stdout response from ACE.
-  
-  Warning:
-  
-  Reading beyond the last line of stdout from ACE can cause
-  the process to hang while it waits for the next line.
   
   
 
@@ -230,7 +280,7 @@ Args:
 delphin.interfaces.ace.**parse**(_grm, datum, kwargs_)
 
 
-Parse *datum* with ACE using *grm*.
+Parse sentence *datum* with ACE using *grm*.
 
 Args:
 * grm - the path to the grammar image
@@ -238,15 +288,41 @@ Args:
 * kwargs - additional keyword arguments to pass to the AceParser
 
 
+<a name="transfer_from_iterable" href="#transfer_from_iterable">`#`</a>
+delphin.interfaces.ace.**transfer_from_iterable**(_grm, data, kwargs_)
+
+
+Transfer from each MRS in *data* with ACE using *grm*.
+
+Args:
+* grm - the path to the grammar image
+* data (iterable) - the SimpleMRS strings to transfer from
+* kwargs - additional keyword arguments to pass to the
+  AceTransferer
+
+
+<a name="transfer" href="#transfer">`#`</a>
+delphin.interfaces.ace.**transfer**(_grm, datum, kwargs_)
+
+
+Transfer from the MRS *datum* with ACE using *grm*.
+
+Args:
+* grm - the path to the grammar image
+* datum - the SimpleMRS string to transfer from
+* kwargs - additional keyword arguments to pass to the
+  AceTransferer
+
+
 <a name="generate_from_iterable" href="#generate_from_iterable">`#`</a>
 delphin.interfaces.ace.**generate_from_iterable**(_grm, data, kwargs_)
 
 
-Generate from each Xmrs in *data* with ACE using *grm*.
+Generate from each MRS in *data* with ACE using *grm*.
 
 Args:
 * grm - the path to the grammar image
-* data (iterable) - the Xmrs objects to generate from
+* data (iterable) - the SimpleMRS strings to generate from
 * kwargs - additional keyword arguments to pass to the
   AceGenerator
 
@@ -255,11 +331,11 @@ Args:
 delphin.interfaces.ace.**generate**(_grm, datum, kwargs_)
 
 
-Generate from the Xmrs *datum* with ACE using *grm*.
+Generate from the MRS *datum* with ACE using *grm*.
 
 Args:
 * grm - the path to the grammar image
-* datum - the Xmrs object to generate from
+* datum - the SimpleMRS string to generate from
 * kwargs - additional keyword arguments to pass to the
   AceGenerator
 

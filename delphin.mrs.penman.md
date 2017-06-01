@@ -16,7 +16,7 @@ PENMAN graphs. In this sense, it's more like JSON formatting of *MRS.
 ## XMRSCodec
 
 <a name="XMRSCodec" href="#XMRSCodec">`#`</a>
-delphin.mrs.penman.**XMRSCodec**(_indent=True_)
+delphin.mrs.penman.**XMRSCodec**(_indent=True, relation_sort=original_order_)
 
 
 A parameterized encoder/decoder for graphs in PENMAN notation.

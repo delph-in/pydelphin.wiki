@@ -10,6 +10,7 @@ code.
   * [[Command-line Tutorial]] - how to use the `delphin` utility
   * [[Ace Tutorial]] - Interacting with the ACE processor from Python
   * [[Itsdb Tutorial]] - How to work with [incr tsdb()] profiles
+  * [[Snippets]] - Useful bits of code
 * [[API Reference]] - PyDelphin code documentation
   * [[delphin.interfaces]] - Python interfaces for external tools
     * [[delphin.interfaces.ace]] - parse and generate with ACE
@@ -38,7 +39,7 @@ code.
 * [Demophin](https://github.com/goodmami/demophin) - a web demo powered by
   PyDelphin and ACE
 
-[Getting Started]: ../tree/master/README.md#installation-and-requirements
+[Installation]: ../tree/master/README.md#installation-and-requirements
 [Getting Involved]: ../tree/master/CONTRIBUTING.md
 
 ${ doc.render("API-Reference.mako", page="API Reference")}\

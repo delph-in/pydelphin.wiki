@@ -17,12 +17,14 @@ generally are defined as types in a grammar. **Surface**
 predicates always begin with an underscore (ignoring possible
 quotes), and are often defined as strings in a lexicon.
 
-In pyDelphin, Preds are equivalent if they have the same lemma,
+In PyDelphin, Preds are equivalent if they have the same lemma,
 pos, and sense, and are both abstract or both surface preds.
 Other factors are ignored for comparison, such as their being
 string-, grammar-, or real-preds, whether they are quoted or not,
 whether they end with `_rel` or not, or differences in
-capitalization.
+capitalization. Hashed Pred objects (e.g., in a dict or set) also
+use the normalized form. However, unlike with equality comparisons,
+Pred-formatted strings are not treated as equivalent in a hash.
 
 Args:
 * type - the type of predicate; valid values are
@@ -138,8 +140,8 @@ Pred, `False` otherwise.
 delphin.mrs.components.**normalize_pred_string**(_predstr_)
 
 
-Make pred strings more consistent by removing quotes and using
-the _rel suffix.
+Make pred strings more consistent by removing quotes and the _rel
+suffix, and by lowercasing them.
 
 
 -----
