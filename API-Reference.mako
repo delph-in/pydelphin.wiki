@@ -12,7 +12,6 @@ excludes = [
     'delphin.lib',
     'delphin.util',
     'delphin.mrs.util',
-    'delphin.mrs.semi',
     'delphin.mrs.config',
     'delphin.mrs.path',
 ]

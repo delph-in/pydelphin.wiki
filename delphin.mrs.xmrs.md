@@ -23,7 +23,7 @@ Args:
 * hcons - an iterable of HCONS (see above)
 * icons - an iterable of ICONS (see above)
 * vars - a mapping of variable to a list of property-value pairs
-* lnk - the Lnk object associating the Xmrs to the surface form
+* lnk - the [Lnk] object associating the Xmrs to the surface form
 * surface - the surface string
 * identifier - a discourse-utterance id
 
@@ -129,6 +129,12 @@ Methods:
 * <a name="Xmrs-hcons" href="#Xmrs-hcons">`#`</a>
   Xmrs.**hcons**()
   
+  Return the list of [HCONS].
+  
+  
+* <a name="Xmrs-icons" href="#Xmrs-icons">`#`</a>
+  Xmrs.**icons**(_left=None_)
+  
   Return the [ICONS] with left variable *left*, or all [ICONS].
   
   Args:
@@ -136,14 +142,14 @@ Methods:
     return all [ICONS]
   
   
-* <a name="Xmrs-icons" href="#Xmrs-icons">`#`</a>
-  Xmrs.**icons**(_left=None_)
+* <a name="Xmrs-variables" href="#Xmrs-variables">`#`</a>
+  Xmrs.**variables**()
   
   Return the list of all variables.
   
   
-* <a name="Xmrs-variables" href="#Xmrs-variables">`#`</a>
-  Xmrs.**variables**()
+* <a name="Xmrs-properties" href="#Xmrs-properties">`#`</a>
+  Xmrs.**properties**(_var_or_nodeid, as_list=False_)
   
   Return a dictionary of variable properties for *var_or_nodeid*.
   
@@ -154,20 +160,10 @@ Methods:
     predication given by the nodeid
   
   
-* <a name="Xmrs-properties" href="#Xmrs-properties">`#`</a>
-  Xmrs.**properties**(_var_or_nodeid, as_list=False_)
-  
-  Return the [Pred] object for the predications given by *nodeid*.
-  
-  
 * <a name="Xmrs-pred" href="#Xmrs-pred">`#`</a>
   Xmrs.**pred**(_nodeid_)
   
-  Return the [Pred] objects for *nodeids*, or all [Preds].
-  
-  Args:
-  * nodeids - an iterable of nodeids of predications to return
-    [Preds] from; if `None`, return all [Preds]
+  Return the [Pred] object for the predications given by *nodeid*.
   
   
 * <a name="Xmrs-preds" href="#Xmrs-preds">`#`</a>
@@ -466,6 +462,12 @@ Methods:
 * <a name="Mrs-hcons" href="#Mrs-hcons">`#`</a>
   Mrs.**hcons**()
   
+  Return the list of [HCONS].
+  
+  
+* <a name="Mrs-icons" href="#Mrs-icons">`#`</a>
+  Mrs.**icons**(_left=None_)
+  
   Return the [ICONS] with left variable *left*, or all [ICONS].
   
   Args:
@@ -473,14 +475,14 @@ Methods:
     return all [ICONS]
   
   
-* <a name="Mrs-icons" href="#Mrs-icons">`#`</a>
-  Mrs.**icons**(_left=None_)
+* <a name="Mrs-variables" href="#Mrs-variables">`#`</a>
+  Mrs.**variables**()
   
   Return the list of all variables.
   
   
-* <a name="Mrs-variables" href="#Mrs-variables">`#`</a>
-  Mrs.**variables**()
+* <a name="Mrs-properties" href="#Mrs-properties">`#`</a>
+  Mrs.**properties**(_var_or_nodeid, as_list=False_)
   
   Return a dictionary of variable properties for *var_or_nodeid*.
   
@@ -491,20 +493,10 @@ Methods:
     predication given by the nodeid
   
   
-* <a name="Mrs-properties" href="#Mrs-properties">`#`</a>
-  Mrs.**properties**(_var_or_nodeid, as_list=False_)
-  
-  Return the [Pred] object for the predications given by *nodeid*.
-  
-  
 * <a name="Mrs-pred" href="#Mrs-pred">`#`</a>
   Mrs.**pred**(_nodeid_)
   
-  Return the [Pred] objects for *nodeids*, or all [Preds].
-  
-  Args:
-  * nodeids - an iterable of nodeids of predications to return
-    [Preds] from; if `None`, return all [Preds]
+  Return the [Pred] object for the predications given by *nodeid*.
   
   
 * <a name="Mrs-preds" href="#Mrs-preds">`#`</a>
@@ -804,6 +796,12 @@ Methods:
 * <a name="Dmrs-hcons" href="#Dmrs-hcons">`#`</a>
   Dmrs.**hcons**()
   
+  Return the list of [HCONS].
+  
+  
+* <a name="Dmrs-icons" href="#Dmrs-icons">`#`</a>
+  Dmrs.**icons**(_left=None_)
+  
   Return the [ICONS] with left variable *left*, or all [ICONS].
   
   Args:
@@ -811,14 +809,14 @@ Methods:
     return all [ICONS]
   
   
-* <a name="Dmrs-icons" href="#Dmrs-icons">`#`</a>
-  Dmrs.**icons**(_left=None_)
+* <a name="Dmrs-variables" href="#Dmrs-variables">`#`</a>
+  Dmrs.**variables**()
   
   Return the list of all variables.
   
   
-* <a name="Dmrs-variables" href="#Dmrs-variables">`#`</a>
-  Dmrs.**variables**()
+* <a name="Dmrs-properties" href="#Dmrs-properties">`#`</a>
+  Dmrs.**properties**(_var_or_nodeid, as_list=False_)
   
   Return a dictionary of variable properties for *var_or_nodeid*.
   
@@ -829,20 +827,10 @@ Methods:
     predication given by the nodeid
   
   
-* <a name="Dmrs-properties" href="#Dmrs-properties">`#`</a>
-  Dmrs.**properties**(_var_or_nodeid, as_list=False_)
-  
-  Return the [Pred] object for the predications given by *nodeid*.
-  
-  
 * <a name="Dmrs-pred" href="#Dmrs-pred">`#`</a>
   Dmrs.**pred**(_nodeid_)
   
-  Return the [Pred] objects for *nodeids*, or all [Preds].
-  
-  Args:
-  * nodeids - an iterable of nodeids of predications to return
-    [Preds] from; if `None`, return all [Preds]
+  Return the [Pred] object for the predications given by *nodeid*.
   
   
 * <a name="Dmrs-preds" href="#Dmrs-preds">`#`</a>
@@ -1037,7 +1025,7 @@ Methods:
   
   
 * <a name="Dmrs-from_triples" href="#Dmrs-from_triples">`#`</a>
-  Dmrs.**from_triples**()
+  Dmrs.**from_triples**(_remap_nodeids=True_)
   
   Decode triples, as from Dmrs.to_triples(), into a Dmrs object.
   

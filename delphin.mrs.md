@@ -33,6 +33,7 @@ classes, such as [ElementaryPredication], [Node], or
 * [delphin.mrs.mrx](delphin.mrs.mrx)
 * [delphin.mrs.penman](delphin.mrs.penman)
 * [delphin.mrs.query](delphin.mrs.query)
+* [delphin.mrs.semi](delphin.mrs.semi)
 * [delphin.mrs.simpledmrs](delphin.mrs.simpledmrs)
 * [delphin.mrs.simplemrs](delphin.mrs.simplemrs)
 * [delphin.mrs.vpm](delphin.mrs.vpm)

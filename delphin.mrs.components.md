@@ -162,7 +162,7 @@ dictionary to indicate their intrinisic variable, but it is not
 required.
 
 Args:
-* nodeid - an int nodeid
+* nodeid - a nodeid
 * pred - The Pred of the EP
 * label - label handle
 * args - a mapping of role-argument names to values
