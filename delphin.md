@@ -13,6 +13,7 @@ DELPH-IN ecosystem.
 * [delphin.interfaces](delphin.interfaces)
 * [delphin.itsdb](delphin.itsdb)
 * [delphin.mrs](delphin.mrs)
+* [delphin.repp](delphin.repp)
 * [delphin.tdl](delphin.tdl)
 * [delphin.tfs](delphin.tfs)
 * [delphin.tokens](delphin.tokens)

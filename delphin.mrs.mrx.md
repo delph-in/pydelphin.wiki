@@ -21,7 +21,7 @@ delphin.mrs.mrx.**dump**(_fh, ms, kwargs_)
 
 
 <a name="dumps" href="#dumps">`#`</a>
-delphin.mrs.mrx.**dumps**(_ms, single=False, encoding='unicode', pretty_print=False, kwargs_)
+delphin.mrs.mrx.**dumps**(_ms, single=False, properties=True, encoding='unicode', pretty_print=False, kwargs_)
 
 
 
@@ -33,7 +33,7 @@ Deserialize an MRX-encoded MRS structure.
 
 
 <a name="serialize" href="#serialize">`#`</a>
-delphin.mrs.mrx.**serialize**(_ms, encoding='unicode', pretty_print=False_)
+delphin.mrs.mrx.**serialize**(_ms, properties=True, encoding='unicode', pretty_print=False_)
 
 
 

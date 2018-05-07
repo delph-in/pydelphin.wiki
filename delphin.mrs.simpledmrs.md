@@ -3,7 +3,7 @@
 
 Serialization for the SimpleDMRS format.
 
-Note that this format is provided by pyDelphin and not defined
+Note that this format is provided by PyDelphin and not defined
 anywhere, so it should only be used for user's convenience and not
 used as an interchange format or for other practical purposes. It was
 created with human legibility in mind (e.g. for investigating DMRSs
@@ -20,12 +20,12 @@ delphin.mrs.simpledmrs.**dump**(_fh, ms, kwargs_)
 
 
 <a name="dumps" href="#dumps">`#`</a>
-delphin.mrs.simpledmrs.**dumps**(_ms, single=False, pretty_print=False, kwargs_)
+delphin.mrs.simpledmrs.**dumps**(_ms, single=False, properties=True, pretty_print=False, kwargs_)
 
 
 
 <a name="serialize" href="#serialize">`#`</a>
-delphin.mrs.simpledmrs.**serialize**(_ms, encoding='unicode', indent=2_)
+delphin.mrs.simpledmrs.**serialize**(_ms, properties=True, encoding='unicode', indent=2_)
 
 
 

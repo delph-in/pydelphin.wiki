@@ -21,7 +21,7 @@ delphin.mrs.dmrx.**dump**(_fh, ms, kwargs_)
 
 
 <a name="dumps" href="#dumps">`#`</a>
-delphin.mrs.dmrx.**dumps**(_ms, single=False, pretty_print=False, kwargs_)
+delphin.mrs.dmrx.**dumps**(_ms, single=False, properties=True, pretty_print=False, kwargs_)
 
 
 
@@ -33,7 +33,7 @@ Deserialize a DMRX-encoded DMRS structure.
 
 
 <a name="serialize" href="#serialize">`#`</a>
-delphin.mrs.dmrx.**serialize**(_ms, strict=False, encoding='unicode', pretty_print=False_)
+delphin.mrs.dmrx.**serialize**(_ms, properties=True, encoding='unicode', pretty_print=False_)
 
 
 

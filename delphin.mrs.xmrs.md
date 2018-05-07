@@ -688,20 +688,25 @@ Methods:
 ## Dmrs
 
 <a name="Dmrs" href="#Dmrs">`#`</a>
-delphin.mrs.xmrs.**Dmrs**(_nodes=None, links=None, lnk=None, surface=None, identifier=None, kwargs_)
+delphin.mrs.xmrs.**Dmrs**(_nodes=None, links=None, top=None, index=None, xarg=None, lnk=None, surface=None, identifier=None_)
 
 
 Construct an [Xmrs] using DMRS components.
 
 Dependency Minimal Recursion Semantics (DMRS) have a list of [Node]
 objects and a list of [Link] objects. There are no variables or
-handles, so these will need to be created in order to make an [Xmrs]
-object. A [Link] from the nodeid 0 (which does not have its own
-[Node]) links from [TOP].
+handles, so these will need to be created in order to make an
+[Xmrs] object. The [TOP] node may be set directly via a parameter
+or may be implicitly set via a [Link] from the special nodeid 0. If
+both are given, the link is ignored. The [INDEX] and [XARG] nodes
+may only be set via parameters.
 
 Args:
 * nodes - an iterable of [Node] objects
 * links - an iterable of [Link] objects
+* top - the scopal top node
+* index - the non-scopal top node
+* xarg - the external argument node
 * lnk - the Lnk object associating the MRS to the surface form
 * surface - the surface string
 * identifier - a discourse-utterance id

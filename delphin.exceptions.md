@@ -105,4 +105,14 @@ Raised when parsing TDL text fails.
 
 
 
+## REPPError
+
+<a name="REPPError" href="#REPPError">`#`</a>
+delphin.exceptions.**REPPError**(_args, kwargs_)
+
+
+Raised when there is an error in tokenizing with REPP.
+
+
+
 

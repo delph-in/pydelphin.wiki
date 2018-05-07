@@ -252,7 +252,7 @@ Methods:
   
 
 <a name="compile" href="#compile">`#`</a>
-delphin.interfaces.ace.**compile**(_cfg_path, out_path, log=None_)
+delphin.interfaces.ace.**compile**(_cfg_path, out_path, executable=None, env=None, log=None_)
 
 
 Use ACE to compile a grammar.
@@ -260,6 +260,10 @@ Use ACE to compile a grammar.
 Args:
 * cfg_path - the path to the ACE config file
 * out_path - the path where the compiled grammar will be written
+* executable - the path to the ACE binary; if `None`, ACE is
+  assumed to be callable via `ace`
+* env (dict) - environment variables to pass to the ACE
+  subprocess
 * log - if given, the path where ACE's stdout and stderr compile
   messages will be written
 

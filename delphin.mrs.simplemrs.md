@@ -51,7 +51,7 @@ a generator of [Xmrs] objects (unless the *single* option is
 
 
 <a name="dump" href="#dump">`#`</a>
-delphin.mrs.simplemrs.**dump**(_fh, ms, single=False, version=1.1, pretty_print=False, color=False, kwargs_)
+delphin.mrs.simplemrs.**dump**(_fh, ms, single=False, version=1.1, properties=True, pretty_print=False, color=False, kwargs_)
 
 
 Serialize [Xmrs] objects to a SimpleMRS representation and write
@@ -63,6 +63,7 @@ Args:
   *single* option is `True`)
 * single - if `True`, treat *ms* as a single [Xmrs] object
   instead of as an iterator
+* properties - if False, suppress variable properties
 * pretty_print - if `True`, the output is formatted to be easier
   to read
 * color - if `True`, colorize the output with ANSI color codes
@@ -73,7 +74,7 @@ None
 
 
 <a name="dumps" href="#dumps">`#`</a>
-delphin.mrs.simplemrs.**dumps**(_ms, single=False, version=1.1, pretty_print=False, color=False, kwargs_)
+delphin.mrs.simplemrs.**dumps**(_ms, single=False, version=1.1, properties=True, pretty_print=False, color=False, kwargs_)
 
 
 Serialize an [Xmrs] object to a SimpleMRS representation
@@ -83,6 +84,7 @@ Args:
   *single* option is `True`)
 * single - if `True`, treat *ms* as a single [Xmrs] object instead
   of as an iterator
+* properties - if False, suppress variable properties
 * pretty_print - if `True`, the output is formatted to be easier to
   read
 * color - if `True`, colorize the output with ANSI color codes
@@ -105,7 +107,7 @@ delphin.mrs.simplemrs.**deserialize**(_string, version=1.1, strict=True, errors=
 
 
 <a name="serialize" href="#serialize">`#`</a>
-delphin.mrs.simplemrs.**serialize**(_ms, version=1.1, pretty_print=False, color=False_)
+delphin.mrs.simplemrs.**serialize**(_ms, version=1.1, properties=True, pretty_print=False, color=False_)
 
 
 Serialize an MRS structure into a SimpleMRS string.

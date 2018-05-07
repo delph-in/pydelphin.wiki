@@ -2,7 +2,7 @@
  > [[Home]] ▸ [[Tutorials]] ▸ **ACE Tutorial**
 
 [ACE][] is one of the most efficient parser/generators for DELPH-IN
-grammars, and has an impressively fast start-up time. pyDelphin tries to
+grammars, and has an impressively fast start-up time. PyDelphin tries to
 make it easier to use ACE from Python with the
 [delphin.interfaces.ace][] wrapper, which provides functions and classes
 for compiling grammars, parsing, and generating.
@@ -49,9 +49,9 @@ the second is the string to parse:
 
 ```python
 >>> response = ace.parse('zhs.dat', '狗 叫 了')
->>> len(response['RESULTS'])
+>>> len(response.results())
 8
->>> response['RESULTS'][0]['MRS']
+>>> response.result(0)['mrs']
 '[ LTOP: h0 INDEX: e2 [ e SF: prop-or-ques E.ASPECT: perfective ] RELS: < [ "_狗_n_1_rel"<0:1> LBL: h4 ARG0: x3 [ x SPECI: + SF: prop COG-ST: uniq-or-more PNG.PERNUM: pernum PNG.GENDER: gender PNG.ANIMACY: animacy ] ]  [ generic_q_rel<-1:-1> LBL: h5 ARG0: x3 RSTR: h6 BODY: h7 ]  [ "_叫_v_3_rel"<2:3> LBL: h1 ARG0: e2 ARG1: x3 ARG2: x8 [ x SPECI: bool SF: prop COG-ST: cog-st PNG.PERNUM: pernum PNG.GENDER: gender PNG.ANIMACY: animacy ] ] > HCONS: < h0 qeq h1 h6 qeq h4 > ICONS: < e2 non-focus x8 > ]'
 
 ```
@@ -64,7 +64,7 @@ using [ace.parse_from_iterable()][]:
 
 ```python
 >>> for response in ace.parse_from_iterable('zhs.dat', ['狗 叫 了', '狗 叫']):
-...     print(len(response['RESULTS']))
+...     print(len(response.results()))
 ...
 8
 5
@@ -78,7 +78,7 @@ open, but don't forget to close the process when done.
 
 ```python
 >>> parser = ace.AceParser('zhs.dat')
->>> len(parser.interact('狗 叫 了')['RESULTS'])
+>>> len(parser.interact('狗 叫 了').results())
 8
 >>> parser.close()
 0
@@ -90,7 +90,7 @@ to explicitly close the ACE process.
 
 ```python
 >>> with ace.AceParser('zhs.dat') as parser:
-...     print(len(parser.interact('狗 叫 了')['RESULTS']))
+...     print(len(parser.interact('狗 叫 了').results()))
 ...
 8
 
@@ -117,7 +117,7 @@ You can generate from a single semantic representation with
 ...   RELS: < [ "_rain_v_1_rel" LBL: h1 ARG0: e2 [ e TENSE: pres ] ] >
 ...   HCONS: < h0 qeq h1 > ]'''
 >>> response = ace.generate('erg.dat', m)
->>> response['RESULTS'][0]['SENT']
+>>> response.result(0)['surface']
 'It rains.'
 
 ```
@@ -139,7 +139,7 @@ Or instantiate a generation process with [ace.AceGenerator][]:
 
 ```python
 >>> generator = ace.AceGenerator('erg.dat')
->>> generator.interact(m)['RESULTS'][0]['SENT']
+>>> generator.interact(m).result(0)['surface']
 'It rains.'
 >>> generator.close()
 
@@ -149,7 +149,7 @@ And the process can be used as a context manager:
 
 ```python
 >>> with ace.AceGenerator('erg.dat') as generator:
-...     print(generator.iteract(m)['RESULTS'][0]['SENT'])
+...     print(generator.iteract(m).result(0)['surface']
 ...
 'It rains.'
 
