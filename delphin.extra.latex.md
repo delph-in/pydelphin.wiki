@@ -1,19 +1,7 @@
-> [[Home]] ▸ [[API Reference]] ▸ [delphin](delphin) ▸ [extra](delphin.extra) ▸ **latex**
+# Relocated
 
+The PyDelphin documentation has
+[moved](http://pydelphin.readthedocs.io/en/latest/).
 
-Generate LaTeX snippets for rendering DELPH-IN data.
-
-
-
-# Classes and Functions
-
-<a name="dmrs_tikz_dependency" href="#dmrs_tikz_dependency">`#`</a>
-delphin.extra.latex.**dmrs_tikz_dependency**(_xs, kwargs_)
-
-
-Return a LaTeX document with each Xmrs in *xs* rendered as DMRSs.
-
-DMRSs use the tikz-dependency package for visualization.
-
-
+The new page corresponding to this one is at: http://pydelphin.readthedocs.io/en/latest/api/delphin.extra.latex.html
 

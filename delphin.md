@@ -1,22 +1,7 @@
-> [[Home]] ▸ [[API Reference]] ▸ **delphin**
+# Relocated
 
+The PyDelphin documentation has
+[moved](http://pydelphin.readthedocs.io/en/latest/).
 
-PyDelphin contains modules for working with the (in)formalisms of the
-DELPH-IN ecosystem.
-
-
-# Modules
-
-* [delphin.derivation](delphin.derivation)
-* [delphin.exceptions](delphin.exceptions)
-* [delphin.extra](delphin.extra)
-* [delphin.interfaces](delphin.interfaces)
-* [delphin.itsdb](delphin.itsdb)
-* [delphin.mrs](delphin.mrs)
-* [delphin.repp](delphin.repp)
-* [delphin.tdl](delphin.tdl)
-* [delphin.tfs](delphin.tfs)
-* [delphin.tokens](delphin.tokens)
-
-
+The new page corresponding to this one is at: http://pydelphin.readthedocs.io/en/latest/api/delphin.html
 

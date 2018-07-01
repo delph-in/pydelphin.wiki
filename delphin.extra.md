@@ -1,18 +1,7 @@
-> [[Home]] ▸ [[API Reference]] ▸ [delphin](delphin) ▸ **extra**
+# Relocated
 
+The PyDelphin documentation has
+[moved](http://pydelphin.readthedocs.io/en/latest/).
 
-Non-core but generally useful modules.
-
-This package contains modules that are generally useful but don't fit
-in the regular package hierarchy, and are either tightly integrated
-with pyDelphin or are too small to warrant creating a separate
-repository.
-
-
-# Modules
-
-* [delphin.extra.highlight](delphin.extra.highlight)
-* [delphin.extra.latex](delphin.extra.latex)
-
-
+The new page corresponding to this one is at: http://pydelphin.readthedocs.io/en/latest/api/delphin.extra.html
 

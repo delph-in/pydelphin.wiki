@@ -1,23 +1,7 @@
-> [[Home]] ▸ [[API Reference]] ▸ [delphin](delphin) ▸ **interfaces**
+# Relocated
 
+The PyDelphin documentation has
+[moved](http://pydelphin.readthedocs.io/en/latest/).
 
-Interface modules for external data providers.
-
-PyDelphin interfaces manage the communication between pyDelphin and
-external DELPH-IN data providers. A data provider could be a local
-process, such as the [ACE](http://sweaglesw.org/linguistics/ace/)
-parser/generator, or a remote service, such as the [DELPH-IN RESTful
-web server](http://moin.delph-in.net/ErgApi). The interfaces send
-requests to the providers, then receive and interpret the response.
-The interfaces may also detect and deserialize supported DELPH-IN
-formats.
-
-
-# Modules
-
-* [delphin.interfaces.ace](delphin.interfaces.ace)
-* [delphin.interfaces.base](delphin.interfaces.base)
-* [delphin.interfaces.rest](delphin.interfaces.rest)
-
-
+The new page corresponding to this one is at: http://pydelphin.readthedocs.io/en/latest/api/delphin.interfaces.html
 
